@@ -177,7 +177,10 @@ p {
 }
 
 .nav-group.right {
+  display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: 1.5rem; /* sedikit dirapatkan agar muat bersama tombol bahasa */
 }
 
 .nav-link {
@@ -285,4 +288,35 @@ p {
   gap: 1rem;
   font-size: 0.82rem;
   color: rgba(246, 242, 234, 0.55);
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: inherit;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: all var(--transition-base);
+}
+
+.lang-btn.active {
+  opacity: 1;
+  background-color: var(--color-terracotta);
+  color: var(--color-ivory);
 }
