@@ -3,95 +3,181 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tentang Museum — Museum Setu Babakan</title>
+  <title data-i18n="pageTitle">Tentang Museum — Museum Setu Babakan</title>
+
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
+
+  <style>
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 14px;
+    }
+
+    .lang-btn {
+      cursor: pointer;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: .75rem;
+      line-height: 1;
+      opacity: .65;
+      transition: opacity .2s ease, background .2s ease, color .2s ease;
+    }
+
+    .lang-btn:hover,
+    .lang-btn.active {
+      opacity: 1;
+    }
+
+    .lang-btn.active {
+      background: var(--color-gold, #b18a4a);
+      border-color: var(--color-gold, #b18a4a);
+      color: #fff;
+    }
+
+    .mobile-lang-switch {
+      display: flex;
+      gap: 8px;
+      padding: 14px 20px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-group.right .lang-switch {
+        display: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
   <header class="site-header header-solid">
     <div class="container nav-wrapper">
-      <nav class="nav-group">
-        <a href="../index.html" class="nav-link">Beranda</a>
-        <a href="about.html" class="nav-link active">Tentang Museum</a>
-        <a href="culture.html" class="nav-link">Budaya Betawi</a>
+
+      <nav class="nav-group" aria-label="Navigasi utama">
+        <a href="../index.html" class="nav-link" data-i18n="navHome">Beranda</a>
+        <a href="about.html" class="nav-link active" data-i18n="navAbout">Tentang Museum</a>
+        <a href="culture.html" class="nav-link" data-i18n="navCulture">Budaya Betawi</a>
       </nav>
+
       <a href="../index.html" class="brand-logo">
         <!-- ASSET_LOGO: Ganti logo resmi -->
-        <img src="../assets/images/logo-elemen/REPLACE_LOGO.svg" alt="Logo Museum" onerror="this.style.display='none'">
+        <img
+          src="../assets/images/logo-elemen/REPLACE_LOGO.svg"
+          alt="Logo Museum"
+          onerror="this.style.display='none'"
+        >
         <span>SETU BABAKAN</span>
       </a>
-      <nav class="nav-group right">
-        <a href="collection.html" class="nav-link">Koleksi</a>
-        <a href="gallery.html" class="nav-link">Galeri</a>
-        <a href="visitor-info.html" class="nav-link">Info Kunjungan</a>
+
+      <nav class="nav-group right" aria-label="Navigasi dan bahasa">
+        <a href="collection.html" class="nav-link" data-i18n="navCollection">Koleksi</a>
+        <a href="gallery.html" class="nav-link" data-i18n="navGallery">Galeri</a>
+        <a href="visitor-info.html" class="nav-link" data-i18n="navVisitor">Info Kunjungan</a>
+
+        <div class="lang-switch" role="group" aria-label="Pilih bahasa">
+          <button type="button" class="lang-btn active" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+        </div>
       </nav>
-      <button class="nav-toggle" aria-label="Buka Menu">☰</button>
+
+      <button class="nav-toggle" aria-label="Buka Menu" data-i18n-aria="menuOpen">☰</button>
+
     </div>
   </header>
 
   <div class="mobile-menu">
-    <a href="../index.html" class="nav-link">Beranda</a>
-    <a href="about.html" class="nav-link">Tentang Museum</a>
-    <a href="culture.html" class="nav-link">Budaya Betawi</a>
-    <a href="collection.html" class="nav-link">Koleksi</a>
-    <a href="gallery.html" class="nav-link">Galeri</a>
-    <a href="visitor-info.html" class="nav-link">Info Kunjungan</a>
+    <a href="../index.html" class="nav-link" data-i18n="navHome">Beranda</a>
+    <a href="about.html" class="nav-link active" data-i18n="navAbout">Tentang Museum</a>
+    <a href="culture.html" class="nav-link" data-i18n="navCulture">Budaya Betawi</a>
+    <a href="collection.html" class="nav-link" data-i18n="navCollection">Koleksi</a>
+    <a href="gallery.html" class="nav-link" data-i18n="navGallery">Galeri</a>
+    <a href="visitor-info.html" class="nav-link" data-i18n="navVisitor">Info Kunjungan</a>
+
+    <div class="mobile-lang-switch lang-switch" role="group" aria-label="Pilih bahasa">
+      <button type="button" class="lang-btn active" data-lang="id" aria-pressed="true">ID</button>
+      <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+    </div>
   </div>
 
   <!-- PAGE HERO -->
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">Profil Institusi</span>
+
+      <span class="eyebrow" data-i18n="profileLabel">
+        Profil Institusi
+      </span>
+
       <!-- TEXT_ABOUT_PAGE_TITLE: Ganti judul halaman tentang museum -->
-      <h1>Tentang Museum Setu Babakan</h1>
+      <h1 data-i18n="pageHeading">
+        Tentang Museum Setu Babakan
+      </h1>
+
       <!-- TEXT_ABOUT_PAGE_LEAD: Ganti ringkasan profil museum -->
-      <p>Mengenal sejarah berdirinya, visi edukasi, serta komitmen pelestarian nilai-nilai budaya masyarakat Betawi di tengah perkembangan kota Jakarta.</p>
+      <p data-i18n="pageLead">
+        Mengenal sejarah berdirinya, visi edukasi, serta komitmen pelestarian nilai-nilai budaya masyarakat Betawi di tengah perkembangan kota Jakarta.
+      </p>
+
     </div>
   </section>
 
   <!-- PROFIL & SEJARAH -->
   <section class="section">
     <div class="container">
-      <div class="img-frame ratio-wide" style="margin-bottom: 4rem;" data-placeholder-label="ASSET_MUSEUM_PANORAMA (21:9)">
+
+      <div
+        class="img-frame ratio-wide"
+        style="margin-bottom: 4rem;"
+        data-placeholder-label="ASSET_MUSEUM_PANORAMA (21:9)"
+      >
         <!-- ASSET_MUSEUM_PANORAMA: Ganti dengan foto lanskap bangunan utama museum -->
-        <img src="../assets/images/museum/Museum.png" alt="Gedung Museum Setu Babakan">
+        <img
+          src="../assets/images/museum/Museum.png"
+          alt="Gedung Museum Setu Babakan"
+          data-i18n-alt="museumBuildingAlt"
+        >
       </div>
 
       <div class="split-grid reveal">
+
         <div>
-          <span class="eyebrow">Latar Belakang</span>
-          <!-- TEXT_ABOUT_HISTORY_TITLE: Ganti subjudul sejarah -->
-          <h2>Sejarah & Perjalanan Kawasan</h2>
+          <span class="eyebrow" data-i18n="backgroundLabel">Latar Belakang</span>
+          <!-- TEXT_ABOUT_HISTORY_TITLE -->
+          <h2 data-i18n="historyTitle">Sejarah &amp; Perjalanan Kawasan</h2>
         </div>
+
         <div>
-          <!-- TEXT_ABOUT_HISTORY_BODY: Ganti isi narasi sejarah museum -->
-          <p style="margin-bottom: 1.25rem;">
+          <!-- TEXT_ABOUT_HISTORY_BODY -->
+          <p style="margin-bottom: 1.25rem;" data-i18n="historyBody">
             Gagasan pembentukan Perkampungan Budaya Betawi mulai muncul pada tahun 1998, ketika Badan Musyawarah Masyarakat Betawi (Bamus Betawi) mengusulkan penataan sebuah kawasan khusus yang berfungsi sebagai pusat pelestarian budaya Betawi. Inisiatif ini dilatarbelakangi oleh pentingnya menjaga keberlangsungan tradisi, adat istiadat, serta lingkungan sosial masyarakat Betawi agar tetap terpelihara di tengah perkembangan Kota Jakarta.
           </p>
         </div>
 
         <div>
-          <span class="eyebrow">Visi</span>
-          <!-- TEXT_ABOUT_HISTORY_TITLE: Ganti subjudul sejarah -->
-          <h2>Visi & Misi Edukasi</h2>
+          <span class="eyebrow" data-i18n="visionLabel">Visi</span>
+          <h2 data-i18n="visionTitle">Visi &amp; Misi Edukasi</h2>
         </div>
+
         <div>
-          <!-- TEXT_ABOUT_HISTORY_BODY: Ganti isi narasi sejarah museum -->
-          <p style="margin-bottom: 1.25rem;">
+          <p style="margin-bottom: 1.25rem;" data-i18n="visionBody">
             Museum Setu Babakan memiliki visi untuk menjadi pusat informasi, pembelajaran, dan pelestarian budaya Betawi yang hidup, inklusif, serta relevan bagi generasi masa kini dan mendatang. Melalui penyajian sejarah, seni, adat istiadat, dan kehidupan masyarakat Betawi secara interaktif, museum ini berupaya meningkatkan literasi budaya, menumbuhkan kebanggaan terhadap identitas lokal, serta memperkenalkan nilai-nilai luhur Betawi kepada generasi muda. Selain itu, pembelajaran juga diwujudkan melalui praktik budaya secara langsung, mulai dari seni pertunjukan, kriya, hingga kuliner khas Betawi.
           </p>
         </div>
 
         <div>
-          <span class="eyebrow">Arsitektur</span>
-          <!-- TEXT_ABOUT_HISTORY_TITLE: Ganti subjudul sejarah -->
-          <h2>Arsitektur & Perancangan Bangunan</h2>
+          <span class="eyebrow" data-i18n="architectureLabel">Arsitektur</span>
+          <h2 data-i18n="architectureTitle">Arsitektur &amp; Perancangan Bangunan</h2>
         </div>
+
         <div>
-          <!-- TEXT_ABOUT_HISTORY_BODY: Ganti isi narasi sejarah museum -->
-          <p style="margin-bottom: 1.25rem;">
+          <p style="margin-bottom: 1.25rem;" data-i18n="architectureBody">
             Berdiri di tepian Danau Setu Babakan yang asri, kompleks Museum Setu Babakan dirancang dengan memadukan fasilitas edukasi modern dan kekhasan arsitektur tradisional Betawi. Kawasan ini terdiri dari gedung utama museum tiga lantai yang dihiasi ornamen khas seperti ukiran gigi balang dan menyimpan beragam koleksi budaya, mulai dari Galeri 8 Ikon Budaya Betawi hingga sejarah tokoh dan kesenian. Selain itu, terdapat amfiteater terbuka sebagai pusat pertunjukan seni tradisional seperti lenong, tari topeng, gambang kromong, dan palang pintu. Kompleks ini juga dilengkapi gugusan rumah adat Betawi, seperti Rumah Kebaya (Bapang), Rumah Gudang, dan Rumah Joglo, yang dikelilingi berbagai pepohonan khas Betawi.
           </p>
         </div>
@@ -103,47 +189,55 @@
   <!-- PERAN DALAM PELESTARIAN -->
   <section class="section section-ivory-dark">
     <div class="container">
+
       <div class="section-header reveal">
         <div>
-          <span class="eyebrow">Fungsi & Misi</span>
-          <!-- TEXT_ABOUT_ROLE_TITLE: Ganti judul peran museum -->
-          <h2>Peran dalam Pelestarian Budaya Betawi</h2>
+          <span class="eyebrow" data-i18n="missionLabel">Fungsi &amp; Misi</span>
+          <h2 data-i18n="roleTitle">Peran dalam Pelestarian Budaya Betawi</h2>
         </div>
       </div>
 
       <div class="editorial-rows reveal">
+
         <div class="editorial-row">
           <div class="editorial-row-title">
-            <span>01 / Dokumentasi</span>
-            <!-- TEXT_ABOUT_PILLAR_01_TITLE: Ganti judul pilar 1 -->
-            <h3>Pusat Arsip & Artefak</h3>
+            <span data-i18n="pillar01Label">01 / Dokumentasi</span>
+            <h3 data-i18n="pillar01Title">Pusat Arsip &amp; Artefak</h3>
           </div>
-          <!-- TEXT_ABOUT_PILLAR_01_DESC: Ganti deskripsi pilar 1 -->
-          <p>Menghimpun, merawat, dan mencatat benda-benda bersejarah, perkakas rumah tangga, naskah, serta rekaman kesenian tradisional Betawi agar tidak hilang ditelan waktu.</p>
+
+          <p data-i18n="pillar01Desc">
+            Menghimpun, merawat, dan mencatat benda-benda bersejarah, perkakas rumah tangga, naskah, serta rekaman kesenian tradisional Betawi agar tidak hilang ditelan waktu.
+          </p>
+
           <span></span>
         </div>
 
         <div class="editorial-row">
           <div class="editorial-row-title">
-            <span>02 / Edukasi</span>
-            <!-- TEXT_ABOUT_PILLAR_02_TITLE: Ganti judul pilar 2 -->
-            <h3>Ruang Belajar Publik</h3>
+            <span data-i18n="pillar02Label">02 / Edukasi</span>
+            <h3 data-i18n="pillar02Title">Ruang Belajar Publik</h3>
           </div>
-          <!-- TEXT_ABOUT_PILLAR_02_DESC: Ganti deskripsi pilar 2 -->
-          <p>Menyediakan sarana pembelajaran interaktif bagi pelajar, peneliti, dan masyarakat luas mengenai filosofi hidup, arsitektur, dan adat istiadat Betawi.</p>
+
+          <p data-i18n="pillar02Desc">
+            Menyediakan sarana pembelajaran interaktif bagi pelajar, peneliti, dan masyarakat luas mengenai filosofi hidup, arsitektur, dan adat istiadat Betawi.
+          </p>
+
           <span></span>
         </div>
 
         <div class="editorial-row">
           <div class="editorial-row-title">
-            <span>03 / Konservasi Hidup</span>
-            <!-- TEXT_ABOUT_PILLAR_03_TITLE: Ganti judul pilar 3 -->
-            <h3>Ekosistem Budaya Berkelanjutan</h3>
+            <span data-i18n="pillar03Label">03 / Konservasi Hidup</span>
+            <h3 data-i18n="pillar03Title">Ekosistem Budaya Berkelanjutan</h3>
           </div>
-          <!-- TEXT_ABOUT_PILLAR_03_DESC: Ganti deskripsi pilar 3 -->
-          <p>Mendukung keberlangsungan sanggar seni, pelaku kuliner tradisional, serta komunitas budaya di sekitar danau Setu Babakan.</p>
+
+          <p data-i18n="pillar03Desc">
+            Mendukung keberlangsungan sanggar seni, pelaku kuliner tradisional, serta komunitas budaya di sekitar danau Setu Babakan.
+          </p>
+
           <span></span>
         </div>
+
       </div>
     </div>
   </section>
@@ -151,8 +245,19 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom" style="border-top: none; padding-top: 0;">
-        <span>© 2026 Museum Setu Babakan.</span>
-        <a href="visitor-info.html" style="color: var(--color-gold);">Rencanakan Kunjungan →</a>
+
+        <span data-i18n="copyright">
+          © 2026 Museum Setu Babakan.
+        </span>
+
+        <a
+          href="visitor-info.html"
+          style="color: var(--color-gold);"
+          data-i18n="planVisit"
+        >
+          Rencanakan Kunjungan →
+        </a>
+
       </div>
     </div>
   </footer>
@@ -160,5 +265,214 @@
   <script src="../js/navigation.js"></script>
   <script src="../js/interactions.js"></script>
   <script src="../js/main.js"></script>
+
+  <script>
+    /* =========================================
+       TRANSLATION: INDONESIAN / GERMAN
+    ========================================= */
+
+    (() => {
+
+      const translations = {
+
+        id: {
+          pageTitle: 'Tentang Museum — Museum Setu Babakan',
+
+          navHome: 'Beranda',
+          navAbout: 'Tentang Museum',
+          navCulture: 'Budaya Betawi',
+          navCollection: 'Koleksi',
+          navGallery: 'Galeri',
+          navVisitor: 'Info Kunjungan',
+
+          menuOpen: 'Buka Menu',
+
+          profileLabel: 'Profil Institusi',
+          pageHeading: 'Tentang Museum Setu Babakan',
+          pageLead: 'Mengenal sejarah berdirinya, visi edukasi, serta komitmen pelestarian nilai-nilai budaya masyarakat Betawi di tengah perkembangan kota Jakarta.',
+
+          museumBuildingAlt: 'Gedung Museum Setu Babakan',
+
+          backgroundLabel: 'Latar Belakang',
+          historyTitle: 'Sejarah & Perjalanan Kawasan',
+
+          historyBody: 'Gagasan pembentukan Perkampungan Budaya Betawi mulai muncul pada tahun 1998, ketika Badan Musyawarah Masyarakat Betawi (Bamus Betawi) mengusulkan penataan sebuah kawasan khusus yang berfungsi sebagai pusat pelestarian budaya Betawi. Inisiatif ini dilatarbelakangi oleh pentingnya menjaga keberlangsungan tradisi, adat istiadat, serta lingkungan sosial masyarakat Betawi agar tetap terpelihara di tengah perkembangan Kota Jakarta.',
+
+          visionLabel: 'Visi',
+          visionTitle: 'Visi & Misi Edukasi',
+
+          visionBody: 'Museum Setu Babakan memiliki visi untuk menjadi pusat informasi, pembelajaran, dan pelestarian budaya Betawi yang hidup, inklusif, serta relevan bagi generasi masa kini dan mendatang. Melalui penyajian sejarah, seni, adat istiadat, dan kehidupan masyarakat Betawi secara interaktif, museum ini berupaya meningkatkan literasi budaya, menumbuhkan kebanggaan terhadap identitas lokal, serta memperkenalkan nilai-nilai luhur Betawi kepada generasi muda. Selain itu, pembelajaran juga diwujudkan melalui praktik budaya secara langsung, mulai dari seni pertunjukan, kriya, hingga kuliner khas Betawi.',
+
+          architectureLabel: 'Arsitektur',
+          architectureTitle: 'Arsitektur & Perancangan Bangunan',
+
+          architectureBody: 'Berdiri di tepian Danau Setu Babakan yang asri, kompleks Museum Setu Babakan dirancang dengan memadukan fasilitas edukasi modern dan kekhasan arsitektur tradisional Betawi. Kawasan ini terdiri dari gedung utama museum tiga lantai yang dihiasi ornamen khas seperti ukiran gigi balang dan menyimpan beragam koleksi budaya, mulai dari Galeri 8 Ikon Budaya Betawi hingga sejarah tokoh dan kesenian. Selain itu, terdapat amfiteater terbuka sebagai pusat pertunjukan seni tradisional seperti lenong, tari topeng, gambang kromong, dan palang pintu. Kompleks ini juga dilengkapi gugusan rumah adat Betawi, seperti Rumah Kebaya (Bapang), Rumah Gudang, dan Rumah Joglo, yang dikelilingi berbagai pepohonan khas Betawi.',
+
+          missionLabel: 'Fungsi & Misi',
+          roleTitle: 'Peran dalam Pelestarian Budaya Betawi',
+
+          pillar01Label: '01 / Dokumentasi',
+          pillar01Title: 'Pusat Arsip & Artefak',
+          pillar01Desc: 'Menghimpun, merawat, dan mencatat benda-benda bersejarah, perkakas rumah tangga, naskah, serta rekaman kesenian tradisional Betawi agar tidak hilang ditelan waktu.',
+
+          pillar02Label: '02 / Edukasi',
+          pillar02Title: 'Ruang Belajar Publik',
+          pillar02Desc: 'Menyediakan sarana pembelajaran interaktif bagi pelajar, peneliti, dan masyarakat luas mengenai filosofi hidup, arsitektur, dan adat istiadat Betawi.',
+
+          pillar03Label: '03 / Konservasi Hidup',
+          pillar03Title: 'Ekosistem Budaya Berkelanjutan',
+          pillar03Desc: 'Mendukung keberlangsungan sanggar seni, pelaku kuliner tradisional, serta komunitas budaya di sekitar danau Setu Babakan.',
+
+          copyright: '© 2026 Museum Setu Babakan.',
+          planVisit: 'Rencanakan Kunjungan →'
+        },
+
+        de: {
+          pageTitle: 'Über das Museum — Museum Setu Babakan',
+
+          navHome: 'Startseite',
+          navAbout: 'Über das Museum',
+          navCulture: 'Betawi-Kultur',
+          navCollection: 'Sammlung',
+          navGallery: 'Galerie',
+          navVisitor: 'Besucherinformationen',
+
+          menuOpen: 'Menü öffnen',
+
+          profileLabel: 'Institutionsprofil',
+          pageHeading: 'Über das Museum Setu Babakan',
+          pageLead: 'Erfahren Sie mehr über die Entstehungsgeschichte, das Bildungskonzept und das Engagement für den Erhalt der kulturellen Werte der Betawi-Gemeinschaft im Wandel der Stadt Jakarta.',
+
+          museumBuildingAlt: 'Gebäude des Museums Setu Babakan',
+
+          backgroundLabel: 'Hintergrund',
+          historyTitle: 'Geschichte und Entwicklung des Areals',
+
+          historyBody: 'Die Idee zur Gründung des Betawi-Kulturdorfes entstand 1998, als der Beratungsrat der Betawi-Gemeinschaft (Bamus Betawi) vorschlug, ein besonderes Gebiet als Zentrum für den Erhalt der Betawi-Kultur einzurichten. Anlass für diese Initiative war die Bedeutung, Traditionen, Bräuche und das soziale Umfeld der Betawi-Gemeinschaft angesichts der Entwicklung Jakartas dauerhaft zu bewahren.',
+
+          visionLabel: 'Vision',
+          visionTitle: 'Bildungsvision und Leitbild',
+
+          visionBody: 'Das Museum Setu Babakan verfolgt die Vision, ein lebendiges, inklusives und für heutige wie kommende Generationen relevantes Zentrum für Information, Bildung und den Erhalt der Betawi-Kultur zu sein. Durch die interaktive Präsentation von Geschichte, Kunst, Bräuchen und dem Alltag der Betawi-Gemeinschaft möchte das Museum das kulturelle Wissen stärken, den Stolz auf die lokale Identität fördern und jungen Menschen die wertvollen Traditionen der Betawi näherbringen. Das Lernen wird zudem durch unmittelbare kulturelle Erfahrungen ermöglicht – von darstellender Kunst und Handwerk bis hin zu typischen Betawi-Speisen.',
+
+          architectureLabel: 'Architektur',
+          architectureTitle: 'Architektur und Gebäudegestaltung',
+
+          architectureBody: 'Am idyllischen Ufer des Setu-Babakan-Sees gelegen, verbindet der Museumskomplex moderne Bildungseinrichtungen mit den charakteristischen Elementen traditioneller Betawi-Architektur. Zum Gelände gehört das dreistöckige Hauptgebäude des Museums, das mit typischen Ornamenten wie den Gigi-Balang-Schnitzereien verziert ist und vielfältige Kultursammlungen beherbergt – von der Galerie der acht Betawi-Kultursymbole bis hin zur Geschichte bedeutender Persönlichkeiten und Künste. Darüber hinaus dient ein Freiluft-Amphitheater als Bühne für traditionelle Darbietungen wie Lenong, Maskentanz, Gambang Kromong und Palang Pintu. Der Komplex umfasst außerdem traditionelle Betawi-Häuser, darunter Rumah Kebaya (Bapang), Rumah Gudang und Rumah Joglo, die von typischen Bäumen der Region umgeben sind.',
+
+          missionLabel: 'Aufgaben und Auftrag',
+          roleTitle: 'Beitrag zum Erhalt der Betawi-Kultur',
+
+          pillar01Label: '01 / Dokumentation',
+          pillar01Title: 'Zentrum für Archive und Artefakte',
+          pillar01Desc: 'Historische Gegenstände, Haushaltsgeräte, Manuskripte und Aufzeichnungen traditioneller Betawi-Künste werden gesammelt, bewahrt und dokumentiert, damit sie nicht in Vergessenheit geraten.',
+
+          pillar02Label: '02 / Bildung',
+          pillar02Title: 'Öffentlicher Lernort',
+          pillar02Desc: 'Das Museum bietet Schülerinnen und Schülern, Forschenden und der breiten Öffentlichkeit interaktive Lernangebote zur Lebensphilosophie, Architektur und zu den Bräuchen der Betawi.',
+
+          pillar03Label: '03 / Gelebte Bewahrung',
+          pillar03Title: 'Nachhaltiges kulturelles Ökosystem',
+          pillar03Desc: 'Das Museum unterstützt den Fortbestand von Kunstgruppen, traditionellen Gastronomiebetrieben und Kulturvereinigungen rund um den Setu-Babakan-See.',
+
+          copyright: '© 2026 Museum Setu Babakan.',
+          planVisit: 'Besuch planen →'
+        }
+
+      };
+
+      /* =========================================
+         APPLY LANGUAGE
+      ========================================= */
+
+      const storageKey = 'setuBabakanLanguage';
+
+      function setLanguage(language) {
+
+        const lang = translations[language] ? language : 'id';
+
+        document.documentElement.lang = lang;
+
+        // Translate all page text
+        document.querySelectorAll('[data-i18n]').forEach((element) => {
+
+          const key = element.getAttribute('data-i18n');
+
+          if (translations[lang][key] !== undefined) {
+            element.textContent = translations[lang][key];
+          }
+
+        });
+
+        // Translate accessibility labels
+        document.querySelectorAll('[data-i18n-aria]').forEach((element) => {
+
+          const key = element.getAttribute('data-i18n-aria');
+
+          if (translations[lang][key] !== undefined) {
+            element.setAttribute('aria-label', translations[lang][key]);
+          }
+
+        });
+
+        // Translate image alt text
+        document.querySelectorAll('[data-i18n-alt]').forEach((element) => {
+
+          const key = element.getAttribute('data-i18n-alt');
+
+          if (translations[lang][key] !== undefined) {
+            element.setAttribute('alt', translations[lang][key]);
+          }
+
+        });
+
+        // Update active language buttons
+        document.querySelectorAll('.lang-btn').forEach((button) => {
+
+          const active = button.dataset.lang === lang;
+
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+
+        });
+
+        // Save selected language
+        try {
+          localStorage.setItem(storageKey, lang);
+        } catch (error) {
+          /* Penyimpanan mungkin dinonaktifkan browser. */
+        }
+
+      }
+
+      /* =========================================
+         LANGUAGE BUTTON EVENTS
+      ========================================= */
+
+      document.querySelectorAll('.lang-btn').forEach((button) => {
+
+        button.addEventListener('click', () => {
+          setLanguage(button.dataset.lang);
+        });
+
+      });
+
+      /* =========================================
+         INITIAL LANGUAGE
+      ========================================= */
+
+      let savedLanguage = 'id';
+
+      try {
+        savedLanguage = localStorage.getItem(storageKey) || 'id';
+      } catch (error) {
+        /* Gunakan Bahasa Indonesia sebagai default. */
+      }
+
+      setLanguage(savedLanguage);
+
+    })();
+  </script>
+
 </body>
 </html>

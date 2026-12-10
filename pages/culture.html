@@ -4,156 +4,325 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Budaya Betawi — Museum Setu Babakan</title>
+
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
+
+  <style>
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 14px;
+    }
+
+    .lang-btn {
+      cursor: pointer;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: .75rem;
+      line-height: 1;
+      opacity: .65;
+      transition: opacity .2s ease, background .2s ease, color .2s ease;
+    }
+
+    .lang-btn:hover,
+    .lang-btn.active {
+      opacity: 1;
+    }
+
+    .lang-btn.active {
+      background: var(--color-gold, #b18a4a);
+      border-color: var(--color-gold, #b18a4a);
+      color: #fff;
+    }
+
+    .mobile-lang-switch {
+      display: flex;
+      gap: 8px;
+      padding: 14px 20px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-group.right .lang-switch {
+        display: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
   <header class="site-header header-solid">
     <div class="container nav-wrapper">
+
       <nav class="nav-group">
-        <a href="../index.html" class="nav-link">Beranda</a>
-        <a href="about.html" class="nav-link">Tentang Museum</a>
-        <a href="culture.html" class="nav-link active">Budaya Betawi</a>
+        <a href="../index.html" class="nav-link" data-i18n="navHome">Beranda</a>
+        <a href="about.html" class="nav-link" data-i18n="navAbout">Tentang Museum</a>
+        <a href="culture.html" class="nav-link active" data-i18n="navCulture">Budaya Betawi</a>
       </nav>
+
       <a href="../index.html" class="brand-logo">
         <!-- ASSET_LOGO: Ganti logo resmi -->
-        <img src="../assets/images/logo-elemen/REPLACE_LOGO.svg" alt="Logo Museum" onerror="this.style.display='none'">
+        <img
+          src="../assets/images/logo-elemen/REPLACE_LOGO.svg"
+          alt="Logo Museum"
+          onerror="this.style.display='none'"
+        >
         <span>SETU BABAKAN</span>
       </a>
+
       <nav class="nav-group right">
-        <a href="collection.html" class="nav-link">Koleksi</a>
-        <a href="gallery.html" class="nav-link">Galeri</a>
-        <a href="visitor-info.html" class="nav-link">Info Kunjungan</a>
+        <a href="collection.html" class="nav-link" data-i18n="navCollection">Koleksi</a>
+        <a href="gallery.html" class="nav-link" data-i18n="navGallery">Galeri</a>
+        <a href="visitor-info.html" class="nav-link" data-i18n="navVisitor">Info Kunjungan</a>
+
+        <div class="lang-switch" role="group" aria-label="Pilih bahasa">
+          <button type="button" class="lang-btn active" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+        </div>
       </nav>
-      <button class="nav-toggle" aria-label="Buka Menu">☰</button>
+
+      <button class="nav-toggle" aria-label="Buka Menu" data-i18n-aria="menuOpen">☰</button>
+
     </div>
   </header>
 
   <div class="mobile-menu">
-    <a href="../index.html" class="nav-link">Beranda</a>
-    <a href="about.html" class="nav-link">Tentang Museum</a>
-    <a href="culture.html" class="nav-link">Budaya Betawi</a>
-    <a href="collection.html" class="nav-link">Koleksi</a>
-    <a href="gallery.html" class="nav-link">Galeri</a>
-    <a href="visitor-info.html" class="nav-link">Info Kunjungan</a>
+    <a href="../index.html" class="nav-link" data-i18n="navHome">Beranda</a>
+    <a href="about.html" class="nav-link" data-i18n="navAbout">Tentang Museum</a>
+    <a href="culture.html" class="nav-link active" data-i18n="navCulture">Budaya Betawi</a>
+    <a href="collection.html" class="nav-link" data-i18n="navCollection">Koleksi</a>
+    <a href="gallery.html" class="nav-link" data-i18n="navGallery">Galeri</a>
+    <a href="visitor-info.html" class="nav-link" data-i18n="navVisitor">Info Kunjungan</a>
+
+    <div class="mobile-lang-switch lang-switch" role="group" aria-label="Pilih bahasa">
+      <button type="button" class="lang-btn active" data-lang="id" aria-pressed="true">ID</button>
+      <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+    </div>
   </div>
 
+  <!-- PAGE HERO -->
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">Ensiklopedia Budaya</span>
+
+      <span class="eyebrow" data-i18n="cultureEyebrow">
+        Ensiklopedia Budaya
+      </span>
+
       <!-- TEXT_CULTURE_PAGE_TITLE: Ganti judul halaman budaya -->
-      <h1>Warisan Budaya Betawi</h1>
+      <h1 data-i18n="cultureTitle">
+        Warisan Budaya Betawi
+      </h1>
+
       <!-- TEXT_CULTURE_PAGE_LEAD: Ganti deskripsi pengantar budaya Betawi -->
-      <p>Eksplorasi empat pilar ekspresi budaya masyarakat Betawi yang didokumentasikan dan dilestarikan di Museum Setu Babakan.</p>
+      <p data-i18n="cultureLead">
+        Eksplorasi empat pilar ekspresi budaya masyarakat Betawi yang didokumentasikan dan dilestarikan di Museum Setu Babakan.
+      </p>
+
     </div>
   </section>
 
-  
-<!-- 1. ACARA ADAT -->
-<section id="acara-adat" class="section">
-  <div class="container split-grid reveal">
-    <div class="img-frame ratio-landscape" data-placeholder-label="ASSET_ACARA_ADAT_MAIN (16:10)">
-      <!-- ASSET_ACARA_ADAT_MAIN: Ganti dengan foto utama acara adat Betawi -->
-      <img src="../assets/images/acara-adat/Acara-Betawi.png" alt="Acara Adat Betawi">
-    </div>
-    <div>
-      <span class="eyebrow">01 / Adat Istiadat & Ritus Hidup</span>
-      <!-- TEXT_CULTURE_ACARA_TITLE: Ganti judul bagian acara adat -->
-      <h2>Adat Istiadat Betawi</h2>
-      <!-- TEXT_CULTURE_ACARA_DESC: Ganti deskripsi acara adat -->
-      <p style="margin-top: 1rem; margin-bottom: 1.5rem;">
-        Tradisi masyarakat Betawi mencerminkan nilai religius dan kekeluargaan yang diwariskan secara turun-temurun. Berbagai ritual kehidupan menjadi bagian penting dalam menjaga identitas serta mempererat hubungan antaranggota masyarakat.
-      </p>
-      <ul class="category-list">
-        <li><strong>Palang Pintu:</strong> Tradisi berbalas pantun dan adu silat dalam prosesi penyambutan pengantin pria.</li>
-        <li><strong>Pernikahan & Khitanan:</strong> Upacara adat yang sarat dengan doa, kebersamaan, dan nilai kekeluargaan.</li>
-        <li><strong>Roti Buaya & Kembang Kelapa:</strong> Simbol tradisional yang memiliki makna kesetiaan, kemakmuran, dan harapan baik.</li>
-      </ul>
-    </div>
-  </div>
-</section>
+  <!-- 1. ACARA ADAT -->
+  <section id="acara-adat" class="section">
+    <div class="container split-grid reveal">
 
-<!-- 2. MAKANAN / KULINER -->
-<section id="makanan" class="section section-ivory-dark">
-  <div class="container split-grid reveal">
-    <div>
-      <span class="eyebrow">02 / Kuliner & Kriya Tradisional</span>
-      <!-- TEXT_CULTURE_MAKANAN_TITLE: Ganti judul bagian kuliner -->
-      <h2>Kuliner & Kriya Betawi</h2>
-      <!-- TEXT_CULTURE_MAKANAN_DESC: Ganti deskripsi kuliner -->
-      <p style="margin-top: 1rem; margin-bottom: 1.5rem;">
-        Warisan budaya Betawi tidak hanya tercermin melalui cita rasa kulinernya yang autentik, tetapi juga melalui kerajinan tangan tradisional. Keduanya menjadi bagian dari identitas masyarakat yang terus dilestarikan sebagai warisan leluhur.
-      </p>
-      <ul class="category-list">
-        <li><strong>Kerak Telor:</strong> Kuliner ikonik berbahan dasar beras ketan, telur, dan serundeng.</li>
-        <li><strong>Bir Pletok & Dodol Betawi:</strong> Warisan kuliner tradisional yang dikenal dengan cita rasa dan proses pembuatannya yang khas.</li>
-        <li><strong>Ondel-ondel & Batik Betawi:</strong> Kerajinan dan kesenian tradisional yang merepresentasikan identitas visual budaya Betawi.</li>
-      </ul>
-    </div>
-    <div class="img-frame ratio-landscape" data-placeholder-label="ASSET_MAKANAN_MAIN (16:10)">
-      <!-- ASSET_MAKANAN_MAIN: Ganti dengan foto utama kuliner Betawi -->
-      <img src="../assets/images/makanan/Kerak-Telor.jpeg" alt="Kuliner Khas Betawi">
-    </div>
-  </div>
-</section>
+      <div class="img-frame ratio-landscape" data-placeholder-label="ASSET_ACARA_ADAT_MAIN (16:10)">
+        <!-- ASSET_ACARA_ADAT_MAIN: Ganti dengan foto utama acara adat Betawi -->
+        <img
+          src="../assets/images/acara-adat/Acara-Betawi.png"
+          alt="Acara Adat Betawi"
+          data-i18n-alt="ceremonyAlt"
+        >
+      </div>
 
-<!-- 3. PAKAIAN ADAT -->
-<section id="pakaian-adat" class="section">
-  <div class="container split-grid reveal">
-    <div class="img-frame ratio-landscape" data-placeholder-label="ASSET_PAKAIAN_ADAT_MAIN (16:10)">
-      <!-- ASSET_PAKAIAN_ADAT_MAIN: Ganti dengan foto utama pakaian adat Betawi -->
-      <img src="../assets/images/museum/Museum-2.png" alt="Pakaian Adat Betawi">
-    </div>
-    <div>
-      <span class="eyebrow">03 / Arsitektur & Busana Adat</span>
-      <!-- TEXT_CULTURE_PAKAIAN_TITLE: Ganti judul bagian pakaian adat -->
-      <h2>Arsitektur & Busana Betawi</h2>
-      <!-- TEXT_CULTURE_PAKAIAN_DESC: Ganti deskripsi pakaian adat -->
-      <p style="margin-top: 1rem; margin-bottom: 1.5rem;">
-        Identitas visual masyarakat Betawi tercermin melalui kekhasan arsitektur rumah adat dan ragam busana tradisionalnya. Setiap bentuk bangunan, ornamen, serta pakaian memiliki ciri khas yang menggambarkan nilai budaya dan kehidupan masyarakat Betawi.
-      </p>
-      <ul class="category-list">
-        <li><strong>Rumah Kebaya:</strong> Rumah adat Betawi dengan bentuk atap menyerupai lipatan kebaya dan ornamen gigi balang.</li>
-        <li><strong>Kebaya Kerancang:</strong> Busana tradisional perempuan dengan detail bordir dan motif khas.</li>
-        <li><strong>Baju Sadariah:</strong> Pakaian tradisional pria Betawi yang identik dengan baju koko, peci, dan sarung.</li>
-      </ul>
-    </div>
-  </div>
-</section>
+      <div>
+        <span class="eyebrow" data-i18n="ceremonyEyebrow">
+          01 / Adat Istiadat & Ritus Hidup
+        </span>
 
-<!-- 4. TARIAN -->
-<section id="tarian" class="section section-ivory-dark">
-  <div class="container split-grid reveal">
-    <div>
-      <span class="eyebrow">04 / Seni Pertunjukan & Musik</span>
-      <!-- TEXT_CULTURE_TARIAN_TITLE: Ganti judul bagian tarian -->
-      <h2>Seni Pertunjukan Betawi</h2>
-      <!-- TEXT_CULTURE_TARIAN_DESC: Ganti deskripsi tarian -->
-      <p style="margin-top: 1rem; margin-bottom: 1.5rem;">
-        Seni pertunjukan Betawi menghadirkan kekayaan ekspresi panggung dan irama khas Jakarta yang sarat akan humor, hiburan, serta pesan moral. Perpaduan seni tari, teater, musik, dan bela diri menjadi cerminan kreativitas serta karakter masyarakat Betawi.
-      </p>
-      <ul class="category-list">
-        <li><strong>Lenong:</strong> Teater tradisional Betawi yang menggabungkan humor, dialog, dan pesan kehidupan.</li>
-        <li><strong>Tari Topeng:</strong> Seni tari pertunjukan yang memadukan gerakan ekspresif dengan penggunaan topeng.</li>
-        <li><strong>Gambang Kromong & Tanjidor:</strong> Musik tradisional Betawi dengan perpaduan alat musik khas yang menghasilkan irama unik.</li>
-        <li><strong>Silat Betawi:</strong> Seni bela diri tradisional yang menjadi bagian dari warisan budaya masyarakat Betawi.</li>
-      </ul>
-    </div>
-    <div class="img-frame ratio-landscape" data-placeholder-label="ASSET_TARIAN_MAIN (16:10)">
-      <!-- ASSET_TARIAN_MAIN: Ganti dengan foto utama tarian Betawi -->
-      <img src="../assets/images/tarian/Tari-Adat.png" alt="Seni Tari Betawi">
-    </div>
-  </div>
-</section>
+        <!-- TEXT_CULTURE_ACARA_TITLE: Ganti judul bagian acara adat -->
+        <h2 data-i18n="ceremonyTitle">
+          Adat Istiadat Betawi
+        </h2>
 
+        <!-- TEXT_CULTURE_ACARA_DESC: Ganti deskripsi acara adat -->
+        <p style="margin-top: 1rem; margin-bottom: 1.5rem;" data-i18n="ceremonyDesc">
+          Tradisi masyarakat Betawi mencerminkan nilai religius dan kekeluargaan yang diwariskan secara turun-temurun. Berbagai ritual kehidupan menjadi bagian penting dalam menjaga identitas serta mempererat hubungan antaranggota masyarakat.
+        </p>
+
+        <ul class="category-list">
+          <li data-i18n="ceremonyItem1">
+            <strong>Palang Pintu:</strong> Tradisi berbalas pantun dan adu silat dalam prosesi penyambutan pengantin pria.
+          </li>
+          <li data-i18n="ceremonyItem2">
+            <strong>Pernikahan & Khitanan:</strong> Upacara adat yang sarat dengan doa, kebersamaan, dan nilai kekeluargaan.
+          </li>
+          <li data-i18n="ceremonyItem3">
+            <strong>Roti Buaya & Kembang Kelapa:</strong> Simbol tradisional yang memiliki makna kesetiaan, kemakmuran, dan harapan baik.
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 2. MAKANAN / KULINER -->
+  <section id="makanan" class="section section-ivory-dark">
+    <div class="container split-grid reveal">
+
+      <div>
+        <span class="eyebrow" data-i18n="culinaryEyebrow">
+          02 / Kuliner & Kriya Tradisional
+        </span>
+
+        <!-- TEXT_CULTURE_MAKANAN_TITLE: Ganti judul bagian kuliner -->
+        <h2 data-i18n="culinaryTitle">
+          Kuliner & Kriya Betawi
+        </h2>
+
+        <!-- TEXT_CULTURE_MAKANAN_DESC: Ganti deskripsi kuliner -->
+        <p style="margin-top: 1rem; margin-bottom: 1.5rem;" data-i18n="culinaryDesc">
+          Warisan budaya Betawi tidak hanya tercermin melalui cita rasa kulinernya yang autentik, tetapi juga melalui kerajinan tangan tradisional. Keduanya menjadi bagian dari identitas masyarakat yang terus dilestarikan sebagai warisan leluhur.
+        </p>
+
+        <ul class="category-list">
+          <li data-i18n="culinaryItem1">
+            <strong>Kerak Telor:</strong> Kuliner ikonik berbahan dasar beras ketan, telur, dan serundeng.
+          </li>
+          <li data-i18n="culinaryItem2">
+            <strong>Bir Pletok & Dodol Betawi:</strong> Warisan kuliner tradisional yang dikenal dengan cita rasa dan proses pembuatannya yang khas.
+          </li>
+          <li data-i18n="culinaryItem3">
+            <strong>Ondel-ondel & Batik Betawi:</strong> Kerajinan dan kesenian tradisional yang merepresentasikan identitas visual budaya Betawi.
+          </li>
+        </ul>
+      </div>
+
+      <div class="img-frame ratio-landscape" data-placeholder-label="ASSET_MAKANAN_MAIN (16:10)">
+        <!-- ASSET_MAKANAN_MAIN: Ganti dengan foto utama kuliner Betawi -->
+        <img
+          src="../assets/images/makanan/Kerak-Telor.jpeg"
+          alt="Kuliner Khas Betawi"
+          data-i18n-alt="culinaryAlt"
+        >
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. PAKAIAN ADAT -->
+  <section id="pakaian-adat" class="section">
+    <div class="container split-grid reveal">
+
+      <div class="img-frame ratio-landscape" data-placeholder-label="ASSET_PAKAIAN_ADAT_MAIN (16:10)">
+        <!-- ASSET_PAKAIAN_ADAT_MAIN: Ganti dengan foto utama pakaian adat Betawi -->
+        <img
+          src="../assets/images/museum/Museum-2.png"
+          alt="Pakaian Adat Betawi"
+          data-i18n-alt="clothingAlt"
+        >
+      </div>
+
+      <div>
+        <span class="eyebrow" data-i18n="clothingEyebrow">
+          03 / Arsitektur & Busana Adat
+        </span>
+
+        <!-- TEXT_CULTURE_PAKAIAN_TITLE: Ganti judul bagian pakaian adat -->
+        <h2 data-i18n="clothingTitle">
+          Arsitektur & Busana Betawi
+        </h2>
+
+        <!-- TEXT_CULTURE_PAKAIAN_DESC: Ganti deskripsi pakaian adat -->
+        <p style="margin-top: 1rem; margin-bottom: 1.5rem;" data-i18n="clothingDesc">
+          Identitas visual masyarakat Betawi tercermin melalui kekhasan arsitektur rumah adat dan ragam busana tradisionalnya. Setiap bentuk bangunan, ornamen, serta pakaian memiliki ciri khas yang menggambarkan nilai budaya dan kehidupan masyarakat Betawi.
+        </p>
+
+        <ul class="category-list">
+          <li data-i18n="clothingItem1">
+            <strong>Rumah Kebaya:</strong> Rumah adat Betawi dengan bentuk atap menyerupai lipatan kebaya dan ornamen gigi balang.
+          </li>
+          <li data-i18n="clothingItem2">
+            <strong>Kebaya Kerancang:</strong> Busana tradisional perempuan dengan detail bordir dan motif khas.
+          </li>
+          <li data-i18n="clothingItem3">
+            <strong>Baju Sadariah:</strong> Pakaian tradisional pria Betawi yang identik dengan baju koko, peci, dan sarung.
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. TARIAN -->
+  <section id="tarian" class="section section-ivory-dark">
+    <div class="container split-grid reveal">
+
+      <div>
+        <span class="eyebrow" data-i18n="performanceEyebrow">
+          04 / Seni Pertunjukan & Musik
+        </span>
+
+        <!-- TEXT_CULTURE_TARIAN_TITLE: Ganti judul bagian tarian -->
+        <h2 data-i18n="performanceTitle">
+          Seni Pertunjukan Betawi
+        </h2>
+
+        <!-- TEXT_CULTURE_TARIAN_DESC: Ganti deskripsi tarian -->
+        <p style="margin-top: 1rem; margin-bottom: 1.5rem;" data-i18n="performanceDesc">
+          Seni pertunjukan Betawi menghadirkan kekayaan ekspresi panggung dan irama khas Jakarta yang sarat akan humor, hiburan, serta pesan moral. Perpaduan seni tari, teater, musik, dan bela diri menjadi cerminan kreativitas serta karakter masyarakat Betawi.
+        </p>
+
+        <ul class="category-list">
+          <li data-i18n="performanceItem1">
+            <strong>Lenong:</strong> Teater tradisional Betawi yang menggabungkan humor, dialog, dan pesan kehidupan.
+          </li>
+          <li data-i18n="performanceItem2">
+            <strong>Tari Topeng:</strong> Seni tari pertunjukan yang memadukan gerakan ekspresif dengan penggunaan topeng.
+          </li>
+          <li data-i18n="performanceItem3">
+            <strong>Gambang Kromong & Tanjidor:</strong> Musik tradisional Betawi dengan perpaduan alat musik khas yang menghasilkan irama unik.
+          </li>
+          <li data-i18n="performanceItem4">
+            <strong>Silat Betawi:</strong> Seni bela diri tradisional yang menjadi bagian dari warisan budaya masyarakat Betawi.
+          </li>
+        </ul>
+      </div>
+
+      <div class="img-frame ratio-landscape" data-placeholder-label="ASSET_TARIAN_MAIN (16:10)">
+        <!-- ASSET_TARIAN_MAIN: Ganti dengan foto utama tarian Betawi -->
+        <img
+          src="../assets/images/tarian/Tari-Adat.png"
+          alt="Seni Tari Betawi"
+          data-i18n-alt="performanceAlt"
+        >
+      </div>
+
+    </div>
+  </section>
 
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom" style="border-top: none; padding-top: 0;">
-        <span>© 2026 Museum Setu Babakan.</span>
-        <a href="collection.html" style="color: var(--color-gold);">Lihat Arsip Koleksi →</a>
+
+        <span data-i18n="copyright">
+          © 2026 Museum Setu Babakan.
+        </span>
+
+        <a
+          href="collection.html"
+          style="color: var(--color-gold);"
+          data-i18n="footerCollection"
+        >
+          Lihat Arsip Koleksi →
+        </a>
+
       </div>
     </div>
   </footer>
@@ -161,5 +330,244 @@
   <script src="../js/navigation.js"></script>
   <script src="../js/interactions.js"></script>
   <script src="../js/main.js"></script>
+
+  <script>
+    /* =========================================
+       TRANSLATION: INDONESIAN / GERMAN
+    ========================================= */
+
+    (() => {
+
+      const translations = {
+
+        id: {
+          pageTitle: 'Budaya Betawi — Museum Setu Babakan',
+
+          navHome: 'Beranda',
+          navAbout: 'Tentang Museum',
+          navCulture: 'Budaya Betawi',
+          navCollection: 'Koleksi',
+          navGallery: 'Galeri',
+          navVisitor: 'Info Kunjungan',
+
+          menuOpen: 'Buka Menu',
+
+          cultureEyebrow: 'Ensiklopedia Budaya',
+          cultureTitle: 'Warisan Budaya Betawi',
+          cultureLead: 'Eksplorasi empat pilar ekspresi budaya masyarakat Betawi yang didokumentasikan dan dilestarikan di Museum Setu Babakan.',
+
+          ceremonyAlt: 'Acara Adat Betawi',
+          ceremonyEyebrow: '01 / Adat Istiadat & Ritus Hidup',
+          ceremonyTitle: 'Adat Istiadat Betawi',
+          ceremonyDesc: 'Tradisi masyarakat Betawi mencerminkan nilai religius dan kekeluargaan yang diwariskan secara turun-temurun. Berbagai ritual kehidupan menjadi bagian penting dalam menjaga identitas serta mempererat hubungan antaranggota masyarakat.',
+
+          ceremonyItem1: 'Palang Pintu: Tradisi berbalas pantun dan adu silat dalam prosesi penyambutan pengantin pria.',
+          ceremonyItem2: 'Pernikahan & Khitanan: Upacara adat yang sarat dengan doa, kebersamaan, dan nilai kekeluargaan.',
+          ceremonyItem3: 'Roti Buaya & Kembang Kelapa: Simbol tradisional yang memiliki makna kesetiaan, kemakmuran, dan harapan baik.',
+
+          culinaryAlt: 'Kuliner Khas Betawi',
+          culinaryEyebrow: '02 / Kuliner & Kriya Tradisional',
+          culinaryTitle: 'Kuliner & Kriya Betawi',
+          culinaryDesc: 'Warisan budaya Betawi tidak hanya tercermin melalui cita rasa kulinernya yang autentik, tetapi juga melalui kerajinan tangan tradisional. Keduanya menjadi bagian dari identitas masyarakat yang terus dilestarikan sebagai warisan leluhur.',
+
+          culinaryItem1: 'Kerak Telor: Kuliner ikonik berbahan dasar beras ketan, telur, dan serundeng.',
+          culinaryItem2: 'Bir Pletok & Dodol Betawi: Warisan kuliner tradisional yang dikenal dengan cita rasa dan proses pembuatannya yang khas.',
+          culinaryItem3: 'Ondel-ondel & Batik Betawi: Kerajinan dan kesenian tradisional yang merepresentasikan identitas visual budaya Betawi.',
+
+          clothingAlt: 'Pakaian Adat Betawi',
+          clothingEyebrow: '03 / Arsitektur & Busana Adat',
+          clothingTitle: 'Arsitektur & Busana Betawi',
+          clothingDesc: 'Identitas visual masyarakat Betawi tercermin melalui kekhasan arsitektur rumah adat dan ragam busana tradisionalnya. Setiap bentuk bangunan, ornamen, serta pakaian memiliki ciri khas yang menggambarkan nilai budaya dan kehidupan masyarakat Betawi.',
+
+          clothingItem1: 'Rumah Kebaya: Rumah adat Betawi dengan bentuk atap menyerupai lipatan kebaya dan ornamen gigi balang.',
+          clothingItem2: 'Kebaya Kerancang: Busana tradisional perempuan dengan detail bordir dan motif khas.',
+          clothingItem3: 'Baju Sadariah: Pakaian tradisional pria Betawi yang identik dengan baju koko, peci, dan sarung.',
+
+          performanceAlt: 'Seni Tari Betawi',
+          performanceEyebrow: '04 / Seni Pertunjukan & Musik',
+          performanceTitle: 'Seni Pertunjukan Betawi',
+          performanceDesc: 'Seni pertunjukan Betawi menghadirkan kekayaan ekspresi panggung dan irama khas Jakarta yang sarat akan humor, hiburan, serta pesan moral. Perpaduan seni tari, teater, musik, dan bela diri menjadi cerminan kreativitas serta karakter masyarakat Betawi.',
+
+          performanceItem1: 'Lenong: Teater tradisional Betawi yang menggabungkan humor, dialog, dan pesan kehidupan.',
+          performanceItem2: 'Tari Topeng: Seni tari pertunjukan yang memadukan gerakan ekspresif dengan penggunaan topeng.',
+          performanceItem3: 'Gambang Kromong & Tanjidor: Musik tradisional Betawi dengan perpaduan alat musik khas yang menghasilkan irama unik.',
+          performanceItem4: 'Silat Betawi: Seni bela diri tradisional yang menjadi bagian dari warisan budaya masyarakat Betawi.',
+
+          copyright: '© 2026 Museum Setu Babakan.',
+          footerCollection: 'Lihat Arsip Koleksi →'
+        },
+
+        de: {
+          pageTitle: 'Betawi-Kultur — Museum Setu Babakan',
+
+          navHome: 'Startseite',
+          navAbout: 'Über das Museum',
+          navCulture: 'Betawi-Kultur',
+          navCollection: 'Sammlung',
+          navGallery: 'Galerie',
+          navVisitor: 'Besucherinformationen',
+
+          menuOpen: 'Menü öffnen',
+
+          cultureEyebrow: 'Kulturlexikon',
+          cultureTitle: 'Das kulturelle Erbe der Betawi',
+          cultureLead: 'Entdecken Sie vier zentrale Ausdrucksformen der Betawi-Kultur, die im Museum Setu Babakan dokumentiert und bewahrt werden.',
+
+          ceremonyAlt: 'Traditionelle Betawi-Zeremonie',
+          ceremonyEyebrow: '01 / Bräuche und Lebensrituale',
+          ceremonyTitle: 'Traditionen und Bräuche der Betawi',
+          ceremonyDesc: 'Die Traditionen der Betawi-Gemeinschaft spiegeln religiöse Werte und familiären Zusammenhalt wider, die über Generationen weitergegeben werden. Verschiedene Lebensrituale spielen eine wichtige Rolle bei der Bewahrung der kulturellen Identität und der Stärkung der Beziehungen innerhalb der Gemeinschaft.',
+
+          ceremonyItem1: 'Palang Pintu: Eine traditionelle Zeremonie mit poetischem Wortwechsel und Silat-Kampfszenen zur Begrüßung des Bräutigams.',
+          ceremonyItem2: 'Hochzeiten und Beschneidungszeremonien: Traditionelle Feiern, die von Gebeten, Gemeinschaftssinn und familiären Werten geprägt sind.',
+          ceremonyItem3: 'Roti Buaya und Kembang Kelapa: Traditionelle Symbole, die Treue, Wohlstand und gute Wünsche verkörpern.',
+
+          culinaryAlt: 'Typische Betawi-Küche',
+          culinaryEyebrow: '02 / Kulinarik und traditionelles Handwerk',
+          culinaryTitle: 'Betawi-Küche und Kunsthandwerk',
+          culinaryDesc: 'Das kulturelle Erbe der Betawi zeigt sich nicht nur in den authentischen Aromen ihrer Küche, sondern auch in ihrem traditionellen Kunsthandwerk. Beides ist ein wichtiger Teil der Gemeinschaftsidentität und wird als Erbe der Vorfahren bewahrt.',
+
+          culinaryItem1: 'Kerak Telor: Ein ikonisches Gericht aus Klebreis, Ei und gerösteter Kokosnuss-Gewürzmischung.',
+          culinaryItem2: 'Bir Pletok und Dodol Betawi: Traditionelle Spezialitäten, die für ihren charakteristischen Geschmack und ihre besondere Zubereitung bekannt sind.',
+          culinaryItem3: 'Ondel-ondel und Batik Betawi: Traditionelles Kunsthandwerk und darstellende Kunst, die die visuelle Identität der Betawi-Kultur repräsentieren.',
+
+          clothingAlt: 'Traditionelle Betawi-Kleidung',
+          clothingEyebrow: '03 / Architektur und traditionelle Kleidung',
+          clothingTitle: 'Betawi-Architektur und traditionelle Kleidung',
+          clothingDesc: 'Die visuelle Identität der Betawi-Gemeinschaft zeigt sich in der besonderen Architektur ihrer traditionellen Häuser und in der Vielfalt ihrer Kleidung. Jede Gebäudeform, jedes Ornament und jedes Kleidungsstück besitzt charakteristische Merkmale, die die kulturellen Werte und die Lebensweise der Betawi widerspiegeln.',
+
+          clothingItem1: 'Rumah Kebaya: Ein traditionelles Betawi-Haus mit einem Dach, dessen Form an die Falten einer Kebaya erinnert, sowie typischen Gigi-Balang-Ornamenten.',
+          clothingItem2: 'Kebaya Kerancang: Traditionelle Frauenkleidung mit kunstvollen Stickereien und charakteristischen Mustern.',
+          clothingItem3: 'Baju Sadariah: Traditionelle Männerkleidung der Betawi, typischerweise bestehend aus einem Koko-Hemd, einer Peci-Kopfbedeckung und einem Sarong.',
+
+          performanceAlt: 'Traditioneller Betawi-Tanz',
+          performanceEyebrow: '04 / Darstellende Kunst und Musik',
+          performanceTitle: 'Darstellende Kunst der Betawi',
+          performanceDesc: 'Die darstellenden Künste der Betawi zeichnen sich durch vielfältige Bühnenformen und den charakteristischen Klang Jakartas aus. Humor, Unterhaltung und moralische Botschaften spielen dabei eine wichtige Rolle. Die Verbindung von Tanz, Theater, Musik und Kampfkunst spiegelt die Kreativität und den Charakter der Betawi-Gemeinschaft wider.',
+
+          performanceItem1: 'Lenong: Traditionelles Betawi-Theater, das Humor, Dialoge und Botschaften über das Leben miteinander verbindet.',
+          performanceItem2: 'Tari Topeng: Eine traditionelle Tanzform, bei der ausdrucksstarke Bewegungen mit dem Einsatz von Masken kombiniert werden.',
+          performanceItem3: 'Gambang Kromong und Tanjidor: Traditionelle Betawi-Musik, die verschiedene charakteristische Instrumente zu einem einzigartigen Klangbild verbindet.',
+          performanceItem4: 'Silat Betawi: Eine traditionelle Kampfkunst, die zum kulturellen Erbe der Betawi-Gemeinschaft gehört.',
+
+          copyright: '© 2026 Museum Setu Babakan.',
+          footerCollection: 'Sammlungsarchiv ansehen →'
+        }
+
+      };
+
+      /* =========================================
+         APPLY LANGUAGE
+      ========================================= */
+
+      const storageKey = 'setuBabakanLanguage';
+
+      function setLanguage(language) {
+
+        const lang = translations[language] ? language : 'id';
+
+        document.documentElement.lang = lang;
+
+        // Translate all page text
+        document.querySelectorAll('[data-i18n]').forEach((element) => {
+
+          const key = element.getAttribute('data-i18n');
+
+          if (translations[lang][key] !== undefined) {
+            const originalStrong = element.querySelector('strong');
+
+            // Preserve bold labels inside list items
+            if (originalStrong) {
+              const strongText = translations[lang][key].split(':')[0];
+              const description = translations[lang][key].substring(strongText.length + 1).trim();
+
+              originalStrong.textContent = strongText + ':';
+
+              const remainingText = Array.from(element.childNodes)
+                .filter(node => node !== originalStrong)
+                .find(node => node.nodeType === Node.TEXT_NODE);
+
+              if (remainingText) {
+                remainingText.textContent = ' ' + description;
+              } else {
+                element.appendChild(document.createTextNode(' ' + description));
+              }
+            } else {
+              element.textContent = translations[lang][key];
+            }
+          }
+
+        });
+
+        // Translate accessibility labels
+        document.querySelectorAll('[data-i18n-aria]').forEach((element) => {
+
+          const key = element.getAttribute('data-i18n-aria');
+
+          if (translations[lang][key] !== undefined) {
+            element.setAttribute('aria-label', translations[lang][key]);
+          }
+
+        });
+
+        // Translate image alt text
+        document.querySelectorAll('[data-i18n-alt]').forEach((element) => {
+
+          const key = element.getAttribute('data-i18n-alt');
+
+          if (translations[lang][key] !== undefined) {
+            element.setAttribute('alt', translations[lang][key]);
+          }
+
+        });
+
+        // Update active language buttons
+        document.querySelectorAll('.lang-btn').forEach((button) => {
+
+          const active = button.dataset.lang === lang;
+
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+
+        });
+
+        // Save selected language
+        try {
+          localStorage.setItem(storageKey, lang);
+        } catch (error) {
+          /* Penyimpanan mungkin dinonaktifkan browser. */
+        }
+
+      }
+
+      /* =========================================
+         LANGUAGE BUTTON EVENTS
+      ========================================= */
+
+      document.querySelectorAll('.lang-btn').forEach((button) => {
+
+        button.addEventListener('click', () => {
+          setLanguage(button.dataset.lang);
+        });
+
+      });
+
+      /* =========================================
+         INITIAL LANGUAGE
+      ========================================= */
+
+      let savedLanguage = 'id';
+
+      try {
+        savedLanguage = localStorage.getItem(storageKey) || 'id';
+      } catch (error) {
+        /* Gunakan Bahasa Indonesia sebagai default. */
+      }
+
+      setLanguage(savedLanguage);
+
+    })();
+  </script>
+
 </body>
 </html>

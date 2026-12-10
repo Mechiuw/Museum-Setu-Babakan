@@ -5,146 +5,507 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Informasi Kunjungan — Museum Setu Babakan</title>
+
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
+
+  <style>
+    /* Language Switcher - Consistent with other pages */
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 14px;
+    }
+
+    .lang-btn {
+      cursor: pointer;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: .75rem;
+      line-height: 1;
+      opacity: .65;
+      transition: opacity .2s ease, background .2s ease, color .2s ease;
+    }
+
+    .lang-btn:hover,
+    .lang-btn.active {
+      opacity: 1;
+    }
+
+    .lang-btn.active {
+      background: var(--color-gold, #b18a4a);
+      border-color: var(--color-gold, #b18a4a);
+      color: #fff;
+    }
+
+    .mobile-lang-switch {
+      display: flex;
+      gap: 8px;
+      padding: 14px 20px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-group.right .lang-switch {
+        display: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
+  <!-- HEADER -->
   <header class="site-header header-solid">
     <div class="container nav-wrapper">
-      <nav class="nav-group">
-        <a href="../index.html" class="nav-link">Beranda</a>
-        <a href="about.html" class="nav-link">Tentang Museum</a>
-        <a href="culture.html" class="nav-link">Budaya Betawi</a>
+
+      <nav class="nav-group" aria-label="Navigasi utama">
+        <a href="../index.html" class="nav-link" data-i18n="nav_home">Beranda</a>
+        <a href="about.html" class="nav-link" data-i18n="nav_about">Tentang Museum</a>
+        <a href="culture.html" class="nav-link" data-i18n="nav_culture">Budaya Betawi</a>
       </nav>
+
       <a href="../index.html" class="brand-logo">
         <!-- ASSET_LOGO: Ganti logo resmi -->
-        <img src="../assets/images/logo-elemen/REPLACE_LOGO.svg" alt="Logo Museum" onerror="this.style.display='none'">
+        <img
+          src="../assets/images/logo-elemen/REPLACE_LOGO.svg"
+          alt="Logo Museum"
+          onerror="this.style.display='none'"
+        >
         <span>SETU BABAKAN</span>
       </a>
-      <nav class="nav-group right">
-        <a href="collection.html" class="nav-link">Koleksi</a>
-        <a href="gallery.html" class="nav-link">Galeri</a>
-        <a href="visitor-info.html" class="nav-link active">Info Kunjungan</a>
+
+      <nav class="nav-group right" aria-label="Navigasi dan bahasa">
+        <a href="collection.html" class="nav-link" data-i18n="nav_collection">Koleksi</a>
+        <a href="gallery.html" class="nav-link" data-i18n="nav_gallery">Galeri</a>
+        <a href="visitor-info.html" class="nav-link active" data-i18n="nav_visitor">Info Kunjungan</a>
+
+        <div class="lang-switch" role="group" aria-label="Pilih bahasa">
+          <button type="button" class="lang-btn active" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+        </div>
       </nav>
-      <button class="nav-toggle" aria-label="Buka Menu">☰</button>
+
+      <button
+        class="nav-toggle"
+        aria-label="Buka Menu"
+        data-i18n-aria="menu_open"
+      >☰</button>
+
     </div>
   </header>
 
+  <!-- MOBILE MENU -->
   <div class="mobile-menu">
-    <a href="../index.html" class="nav-link">Beranda</a>
-    <a href="about.html" class="nav-link">Tentang Museum</a>
-    <a href="culture.html" class="nav-link">Budaya Betawi</a>
-    <a href="collection.html" class="nav-link">Koleksi</a>
-    <a href="gallery.html" class="nav-link">Galeri</a>
-    <a href="visitor-info.html" class="nav-link">Info Kunjungan</a>
+    <a href="../index.html" class="nav-link" data-i18n="nav_home">Beranda</a>
+    <a href="about.html" class="nav-link" data-i18n="nav_about">Tentang Museum</a>
+    <a href="culture.html" class="nav-link" data-i18n="nav_culture">Budaya Betawi</a>
+    <a href="collection.html" class="nav-link" data-i18n="nav_collection">Koleksi</a>
+    <a href="gallery.html" class="nav-link" data-i18n="nav_gallery">Galeri</a>
+    <a href="visitor-info.html" class="nav-link active" data-i18n="nav_visitor">Info Kunjungan</a>
+
+    <div class="mobile-lang-switch lang-switch" role="group" aria-label="Pilih bahasa">
+      <button type="button" class="lang-btn active" data-lang="id" aria-pressed="true">ID</button>
+      <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+    </div>
   </div>
 
+  <!-- PAGE HERO -->
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">Panduan Pengunjung</span>
-      <!-- TEXT_VISITOR_PAGE_TITLE: Ganti judul halaman info kunjungan -->
-      <h1>Informasi Kunjungan</h1>
-      <!-- TEXT_VISITOR_PAGE_LEAD: Ganti deskripsi singkat info kunjungan -->
-      <p>Temukan informasi mengenai lokasi, jam operasional, tiket masuk, serta prosedur kunjungan dan kegiatan khusus di Museum Setu Babakan.</p>
+      <span class="eyebrow" data-i18n="visitor_eyebrow">Panduan Pengunjung</span>
+
+      <!-- TEXT_VISITOR_PAGE_TITLE -->
+      <h1 data-i18n="visitor_title">Informasi Kunjungan</h1>
+
+      <!-- TEXT_VISITOR_PAGE_LEAD -->
+      <p data-i18n="visitor_description">
+        Temukan informasi mengenai lokasi, jam operasional, tiket masuk,
+        serta prosedur kunjungan dan kegiatan khusus di Museum Setu Babakan.
+      </p>
     </div>
   </section>
 
   <!-- DETAIL JADWAL, LOKASI & TIKET -->
   <section id="lokasi" class="section">
     <div class="container split-grid reveal">
+
       <div>
-        <span class="eyebrow">Jadwal & Lokasi</span>
-        <h2>Waktu & Akses Kunjungan</h2>
+        <span class="eyebrow" data-i18n="visitor_schedule_eyebrow">Jadwal & Lokasi</span>
+
+        <h2 data-i18n="visitor_schedule_title">Waktu & Akses Kunjungan</h2>
 
         <div class="editorial-rows" style="margin-top: 2rem;">
+
           <div class="editorial-row" style="grid-template-columns: 1fr 1.6fr; padding-block: 1.25rem;">
-            <strong>Alamat Museum</strong>
-            <!-- TEXT_VISITOR_FULL_ADDRESS: Ganti alamat lengkap -->
-            <p>Setu Babakan, Kelurahan Srengseng Sawah, Kecamatan Jagakarsa, Jakarta Selatan, DKI Jakarta.</p>
+            <strong data-i18n="visitor_address_label">Alamat Museum</strong>
+
+            <!-- TEXT_VISITOR_FULL_ADDRESS -->
+            <p data-i18n="visitor_address">
+              Setu Babakan, Kelurahan Srengseng Sawah, Kecamatan Jagakarsa,
+              Jakarta Selatan, DKI Jakarta.
+            </p>
           </div>
 
           <div class="editorial-row" style="grid-template-columns: 1fr 1.6fr; padding-block: 1.25rem;">
-            <strong>Jam Operasional</strong>
-            <!-- TEXT_VISITOR_FULL_HOURS: Ganti jadwal buka & hari libur -->
-            <p>Area kawasan Setu Babakan: 06.00 – 18.00 WIB. Museum Betawi: sekitar 09.00 – 15.00 WIB, Selasa – Minggu. Jam operasional museum dapat mengikuti ketentuan pengelola.</p>
+            <strong data-i18n="visitor_hours_label">Jam Operasional</strong>
+
+            <!-- TEXT_VISITOR_FULL_HOURS -->
+            <p data-i18n="visitor_hours">
+              Area kawasan Setu Babakan: 06.00 – 18.00 WIB.
+              Museum Betawi: sekitar 09.00 – 15.00 WIB, Selasa – Minggu.
+              Jam operasional museum dapat mengikuti ketentuan pengelola.
+            </p>
           </div>
 
           <div class="editorial-row" style="grid-template-columns: 1fr 1.6fr; padding-block: 1.25rem;">
-            <strong>Tiket Masuk</strong>
-            <!-- TEXT_VISITOR_TICKET_DETAIL: Ganti rincian tiket masuk -->
-            <p>Tidak dikenakan biaya tiket masuk (gratis). Pengunjung dapat menikmati kawasan Setu Babakan dan mengunjungi Museum Betawi tanpa biaya masuk.</p>
+            <strong data-i18n="visitor_ticket_label">Tiket Masuk</strong>
+
+            <!-- TEXT_VISITOR_TICKET_DETAIL -->
+            <p data-i18n="visitor_ticket">
+              Tidak dikenakan biaya tiket masuk (gratis). Pengunjung dapat
+              menikmati kawasan Setu Babakan dan mengunjungi Museum Betawi
+              tanpa biaya masuk.
+            </p>
           </div>
 
           <div class="editorial-row" style="grid-template-columns: 1fr 1.6fr; padding-block: 1.25rem;">
-            <strong>Kontak Informasi</strong>
-            <!-- TEXT_VISITOR_CONTACT: Ganti telepon / email / media sosial resmi -->
-            <p>Untuk kunjungan rombongan, penelitian, wawancara, maupun kegiatan khusus, pengunjung dapat mengajukan surat permohonan kepada Unit Pengelola Kawasan Perkampungan Budaya Betawi (UPKPB) Setu Babakan melalui email atau datang langsung ke Museum Betawi. Proses pengajuan sekitar 3 hari kerja.</p>
+            <strong data-i18n="visitor_contact_label">Kontak Informasi</strong>
+
+            <!-- TEXT_VISITOR_CONTACT -->
+            <p data-i18n="visitor_contact">
+              Untuk kunjungan rombongan, penelitian, wawancara, maupun kegiatan
+              khusus, pengunjung dapat mengajukan surat permohonan kepada Unit
+              Pengelola Kawasan Perkampungan Budaya Betawi (UPKPB) Setu Babakan
+              melalui email atau datang langsung ke Museum Betawi.
+              Proses pengajuan sekitar 3 hari kerja.
+            </p>
           </div>
+
         </div>
       </div>
 
       <div>
-        <div class="img-frame ratio-landscape" style="margin-bottom: 1.5rem;" data-placeholder-label="ASSET_MUSEUM_MAP_OR_EXTERIOR (16:10)">
-          <!-- ASSET_MUSEUM_MAP_OR_EXTERIOR: Ganti dengan foto gerbang masuk / peta kawasan Setu Babakan -->
-          <img src="../assets/images/museum/Maps.png" alt="Lokasi Museum Setu Babakan">
+        <div
+          class="img-frame ratio-landscape"
+          style="margin-bottom: 1.5rem;"
+          data-placeholder-label="ASSET_MUSEUM_MAP_OR_EXTERIOR (16:10)"
+        >
+          <!-- ASSET_MUSEUM_MAP_OR_EXTERIOR -->
+          <img
+            src="../assets/images/museum/Maps.png"
+            alt="Lokasi Museum Setu Babakan"
+            data-i18n-alt="visitor_map_alt"
+          >
         </div>
-        <!-- TEXT_VISITOR_TRANSPORT_NOTE: Ganti panduan transportasi umum / rute -->
+
+        <!-- TEXT_VISITOR_TRANSPORT_NOTE -->
         <p style="font-size: 0.92rem;">
-          <strong>Lokasi Kawasan:</strong> Museum Betawi berada di dalam kawasan Perkampungan Budaya Betawi Setu Babakan, Srengseng Sawah, Kecamatan Jagakarsa, Jakarta Selatan.
+          <strong data-i18n="visitor_location_label">Lokasi Kawasan:</strong>
+          <span data-i18n="visitor_location_description">
+            Museum Betawi berada di dalam kawasan Perkampungan Budaya Betawi
+            Setu Babakan, Srengseng Sawah, Kecamatan Jagakarsa, Jakarta Selatan.
+          </span>
         </p>
       </div>
+
     </div>
   </section>
 
   <!-- KETENTUAN & FASILITAS -->
   <section class="section section-ivory-dark">
     <div class="container">
+
       <div class="section-header reveal">
         <div>
-          <span class="eyebrow">Tata Tertib & Layanan</span>
-          <h2>Ketentuan Kunjungan & Fasilitas</h2>
+          <span class="eyebrow" data-i18n="visitor_rules_eyebrow">Tata Tertib & Layanan</span>
+          <h2 data-i18n="visitor_rules_title">Ketentuan Kunjungan & Fasilitas</h2>
         </div>
       </div>
 
       <div class="split-grid reveal">
+
         <div>
-          <h3 style="margin-bottom: 1rem;">Etika di Ruang Pamer</h3>
+          <h3 style="margin-bottom: 1rem;" data-i18n="visitor_etiquette_title">
+            Etika di Ruang Pamer
+          </h3>
+
           <ul class="category-list">
-            <!-- TEXT_VISITOR_RULES: Sesuaikan aturan kunjungan museum -->
-            <li>Menjaga ketenangan dan kebersihan di seluruh area museum.</li>
-            <li>Tidak menyentuh koleksi atau artefak yang dipamerkan tanpa izin petugas.</li>
-            <li>Pengambilan dokumentasi foto diperbolehkan tanpa menggunakan lampu kilat (flash).</li>
-            <li>Kunjungan rombongan sekolah atau institusi diharapkan melakukan konfirmasi dan pengajuan permohonan terlebih dahulu.</li>
+            <!-- TEXT_VISITOR_RULES -->
+            <li data-i18n="visitor_rule_1">
+              Menjaga ketenangan dan kebersihan di seluruh area museum.
+            </li>
+
+            <li data-i18n="visitor_rule_2">
+              Tidak menyentuh koleksi atau artefak yang dipamerkan tanpa izin petugas.
+            </li>
+
+            <li data-i18n="visitor_rule_3">
+              Pengambilan dokumentasi foto diperbolehkan tanpa menggunakan lampu kilat (flash).
+            </li>
+
+            <li data-i18n="visitor_rule_4">
+              Kunjungan rombongan sekolah atau institusi diharapkan melakukan
+              konfirmasi dan pengajuan permohonan terlebih dahulu.
+            </li>
           </ul>
         </div>
 
         <div>
-          <h3 style="margin-bottom: 1rem;">Fasilitas Kawasan</h3>
+          <h3 style="margin-bottom: 1rem;" data-i18n="visitor_facilities_title">
+            Fasilitas Kawasan
+          </h3>
+
           <ul class="category-list">
-            <!-- TEXT_VISITOR_FACILITIES: Sesuaikan daftar fasilitas yang tersedia -->
-            <li>Ruang Pamer Utama & Galeri Informasi Budaya Betawi</li>
-            <li>Teater Terbuka & Area Pertunjukan Seni</li>
-            <li>Zona Kuliner Khas Betawi & Cenderamata</li>
-            <li>Mushola, Toilet Umum, dan Area Parkir</li>
+            <!-- TEXT_VISITOR_FACILITIES -->
+            <li data-i18n="visitor_facility_1">
+              Ruang Pamer Utama & Galeri Informasi Budaya Betawi
+            </li>
+
+            <li data-i18n="visitor_facility_2">
+              Teater Terbuka & Area Pertunjukan Seni
+            </li>
+
+            <li data-i18n="visitor_facility_3">
+              Zona Kuliner Khas Betawi & Cenderamata
+            </li>
+
+            <li data-i18n="visitor_facility_4">
+              Mushola, Toilet Umum, dan Area Parkir
+            </li>
           </ul>
         </div>
+
       </div>
     </div>
   </section>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom" style="border-top: none; padding-top: 0;">
-        <span>© 2026 Museum Setu Babakan.</span>
-        <a href="../index.html" style="color: var(--color-gold);">Kembali ke Beranda →</a>
+
+        <span data-i18n="footer_copyright">
+          © 2026 Museum Setu Babakan.
+        </span>
+
+        <a
+          href="../index.html"
+          style="color: var(--color-gold);"
+          data-i18n="footer_home_link"
+        >Kembali ke Beranda →</a>
+
       </div>
     </div>
   </footer>
 
+  <!-- SCRIPTS -->
   <script src="../js/navigation.js"></script>
   <script src="../js/interactions.js"></script>
   <script src="../js/main.js"></script>
+
+  <!-- LANGUAGE SYSTEM -->
+  <script>
+    const visitorTranslations = {
+      id: {
+        page_title: "Informasi Kunjungan — Museum Setu Babakan",
+
+        nav_home: "Beranda",
+        nav_about: "Tentang Museum",
+        nav_culture: "Budaya Betawi",
+        nav_collection: "Koleksi",
+        nav_gallery: "Galeri",
+        nav_visitor: "Info Kunjungan",
+
+        menu_open: "Buka Menu",
+
+        visitor_eyebrow: "Panduan Pengunjung",
+        visitor_title: "Informasi Kunjungan",
+        visitor_description:
+          "Temukan informasi mengenai lokasi, jam operasional, tiket masuk, serta prosedur kunjungan dan kegiatan khusus di Museum Setu Babakan.",
+
+        visitor_schedule_eyebrow: "Jadwal & Lokasi",
+        visitor_schedule_title: "Waktu & Akses Kunjungan",
+
+        visitor_address_label: "Alamat Museum",
+        visitor_address:
+          "Setu Babakan, Kelurahan Srengseng Sawah, Kecamatan Jagakarsa, Jakarta Selatan, DKI Jakarta.",
+
+        visitor_hours_label: "Jam Operasional",
+        visitor_hours:
+          "Area kawasan Setu Babakan: 06.00 – 18.00 WIB. Museum Betawi: sekitar 09.00 – 15.00 WIB, Selasa – Minggu. Jam operasional museum dapat mengikuti ketentuan pengelola.",
+
+        visitor_ticket_label: "Tiket Masuk",
+        visitor_ticket:
+          "Tidak dikenakan biaya tiket masuk (gratis). Pengunjung dapat menikmati kawasan Setu Babakan dan mengunjungi Museum Betawi tanpa biaya masuk.",
+
+        visitor_contact_label: "Kontak Informasi",
+        visitor_contact:
+          "Untuk kunjungan rombongan, penelitian, wawancara, maupun kegiatan khusus, pengunjung dapat mengajukan surat permohonan kepada Unit Pengelola Kawasan Perkampungan Budaya Betawi (UPKPB) Setu Babakan melalui email atau datang langsung ke Museum Betawi. Proses pengajuan sekitar 3 hari kerja.",
+
+        visitor_map_alt: "Lokasi Museum Setu Babakan",
+
+        visitor_location_label: "Lokasi Kawasan:",
+        visitor_location_description:
+          "Museum Betawi berada di dalam kawasan Perkampungan Budaya Betawi Setu Babakan, Srengseng Sawah, Kecamatan Jagakarsa, Jakarta Selatan.",
+
+        visitor_rules_eyebrow: "Tata Tertib & Layanan",
+        visitor_rules_title: "Ketentuan Kunjungan & Fasilitas",
+
+        visitor_etiquette_title: "Etika di Ruang Pamer",
+        visitor_rule_1:
+          "Menjaga ketenangan dan kebersihan di seluruh area museum.",
+        visitor_rule_2:
+          "Tidak menyentuh koleksi atau artefak yang dipamerkan tanpa izin petugas.",
+        visitor_rule_3:
+          "Pengambilan dokumentasi foto diperbolehkan tanpa menggunakan lampu kilat (flash).",
+        visitor_rule_4:
+          "Kunjungan rombongan sekolah atau institusi diharapkan melakukan konfirmasi dan pengajuan permohonan terlebih dahulu.",
+
+        visitor_facilities_title: "Fasilitas Kawasan",
+        visitor_facility_1:
+          "Ruang Pamer Utama & Galeri Informasi Budaya Betawi",
+        visitor_facility_2:
+          "Teater Terbuka & Area Pertunjukan Seni",
+        visitor_facility_3:
+          "Zona Kuliner Khas Betawi & Cenderamata",
+        visitor_facility_4:
+          "Mushola, Toilet Umum, dan Area Parkir",
+
+        footer_copyright: "© 2026 Museum Setu Babakan.",
+        footer_home_link: "Kembali ke Beranda →"
+      },
+
+      de: {
+        page_title: "Besucherinformationen — Museum Setu Babakan",
+
+        nav_home: "Startseite",
+        nav_about: "Über das Museum",
+        nav_culture: "Betawi-Kultur",
+        nav_collection: "Sammlung",
+        nav_gallery: "Galerie",
+        nav_visitor: "Besucherinformationen",
+
+        menu_open: "Menü öffnen",
+
+        visitor_eyebrow: "Besucherleitfaden",
+        visitor_title: "Besucherinformationen",
+        visitor_description:
+          "Hier finden Sie Informationen zum Standort, zu den Öffnungszeiten, zum Eintritt sowie zu Besuchsverfahren und besonderen Veranstaltungen im Museum Setu Babakan.",
+
+        visitor_schedule_eyebrow: "Öffnungszeiten & Standort",
+        visitor_schedule_title: "Besuchszeiten & Anfahrt",
+
+        visitor_address_label: "Museumsadresse",
+        visitor_address:
+          "Setu Babakan, Kelurahan Srengseng Sawah, Kecamatan Jagakarsa, Südjakarta, Sonderregion Jakarta, Indonesien.",
+
+        visitor_hours_label: "Öffnungszeiten",
+        visitor_hours:
+          "Gelände von Setu Babakan: 06:00–18:00 Uhr (WIB). Betawi-Museum: ungefähr 09:00–15:00 Uhr, Dienstag bis Sonntag. Die Öffnungszeiten des Museums können den Vorgaben der Verwaltung unterliegen.",
+
+        visitor_ticket_label: "Eintritt",
+        visitor_ticket:
+          "Der Eintritt ist kostenlos. Besucher können das Gelände von Setu Babakan erkunden und das Betawi-Museum ohne Eintrittsgebühr besuchen.",
+
+        visitor_contact_label: "Kontakt & Informationen",
+        visitor_contact:
+          "Für Gruppenbesuche, Forschungsarbeiten, Interviews oder besondere Veranstaltungen können Besucher einen Antrag bei der Verwaltung des Betawi-Kulturviertels (UPKPB) Setu Babakan einreichen. Dies ist per E-Mail oder persönlich im Betawi-Museum möglich. Die Bearbeitung dauert ungefähr drei Werktage.",
+
+        visitor_map_alt: "Standort des Museums Setu Babakan",
+
+        visitor_location_label: "Standort des Geländes:",
+        visitor_location_description:
+          "Das Betawi-Museum befindet sich im Betawi-Kulturviertel Setu Babakan, Srengseng Sawah, Kecamatan Jagakarsa, Südjakarta.",
+
+        visitor_rules_eyebrow: "Besuchsregeln & Service",
+        visitor_rules_title: "Besuchsregeln & Einrichtungen",
+
+        visitor_etiquette_title: "Verhalten in den Ausstellungsräumen",
+        visitor_rule_1:
+          "Bitte bewahren Sie Ruhe und halten Sie alle Bereiche des Museums sauber.",
+        visitor_rule_2:
+          "Berühren Sie ausgestellte Sammlungsstücke oder Artefakte nicht ohne Genehmigung des Museumspersonals.",
+        visitor_rule_3:
+          "Das Fotografieren ist ohne Blitzlicht erlaubt.",
+        visitor_rule_4:
+          "Schul- und institutionelle Gruppen werden gebeten, ihren Besuch im Voraus anzukündigen und einen entsprechenden Antrag einzureichen.",
+
+        visitor_facilities_title: "Einrichtungen des Geländes",
+        visitor_facility_1:
+          "Hauptausstellungsräume & Informationsgalerie zur Betawi-Kultur",
+        visitor_facility_2:
+          "Freilichttheater & Veranstaltungsbereiche",
+        visitor_facility_3:
+          "Bereich für Betawi-Spezialitäten & Souvenirs",
+        visitor_facility_4:
+          "Gebetsraum, öffentliche Toiletten und Parkplätze",
+
+        footer_copyright: "© 2026 Museum Setu Babakan.",
+        footer_home_link: "Zurück zur Startseite →"
+      }
+    };
+
+    function setVisitorLanguage(lang) {
+      if (!visitorTranslations[lang]) return;
+
+      const translations = visitorTranslations[lang];
+
+      document.documentElement.lang = lang;
+      document.title = translations.page_title;
+
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+
+        if (translations[key] !== undefined) {
+          element.textContent = translations[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-aria]").forEach(element => {
+        const key = element.dataset.i18nAria;
+
+        if (translations[key] !== undefined) {
+          element.setAttribute("aria-label", translations[key]);
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-alt]").forEach(element => {
+        const key = element.dataset.i18nAlt;
+
+        if (translations[key] !== undefined) {
+          element.setAttribute("alt", translations[key]);
+        }
+      });
+
+      document.querySelectorAll(".lang-btn").forEach(button => {
+        const isActive = button.dataset.lang === lang;
+
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+
+      localStorage.setItem("setuBabakanLanguage", lang);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        setVisitorLanguage(button.dataset.lang);
+      });
+    });
+
+    // Gunakan preferensi bahasa yang tersimpan.
+    const savedVisitorLanguage =
+      localStorage.getItem("setuBabakanLanguage") || "id";
+
+    setVisitorLanguage(savedVisitorLanguage);
+  </script>
+
 </body>
 </html>
