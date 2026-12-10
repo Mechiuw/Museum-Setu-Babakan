@@ -1,327 +1,773 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- TEXT_HERO_META: Ganti judul tab browser sesuai kebutuhan -->
+
   <title>Museum Setu Babakan — Pusat Informasi & Dokumentasi Budaya Betawi</title>
+
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    /* LANGUAGE SWITCHER */
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 14px;
+    }
+
+    .lang-btn {
+      cursor: pointer;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: .75rem;
+      line-height: 1;
+      opacity: .65;
+      transition: opacity .2s ease, background .2s ease, color .2s ease;
+    }
+
+    .lang-btn:hover,
+    .lang-btn.active {
+      opacity: 1;
+    }
+
+    .lang-btn.active {
+      background: var(--color-gold, #b18a4a);
+      border-color: var(--color-gold, #b18a4a);
+      color: #fff;
+    }
+
+    .mobile-lang-switch {
+      display: flex;
+      gap: 8px;
+      padding: 14px 20px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-group.right .lang-switch {
+        display: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
   <!-- HEADER & NAVIGATION -->
   <header class="site-header">
     <div class="container nav-wrapper">
+
       <nav class="nav-group" aria-label="Navigasi Kiri">
-        <a href="index.html" class="nav-link active">Beranda</a>
-        <a href="pages/about.html" class="nav-link">Tentang Museum</a>
-        <a href="pages/culture.html" class="nav-link">Budaya Betawi</a>
+        <a href="index.html" class="nav-link active" data-i18n="nav_home">Beranda</a>
+        <a href="pages/about.html" class="nav-link" data-i18n="nav_about">Tentang Museum</a>
+        <a href="pages/culture.html" class="nav-link" data-i18n="nav_culture">Budaya Betawi</a>
       </nav>
 
       <a href="index.html" class="brand-logo">
         <!-- ASSET_LOGO: Ganti dengan logo resmi Museum Setu Babakan -->
-        <img src="assets/images/logo-elemen/REPLACE_LOGO.svg" alt="Logo Museum Setu Babakan" onerror="this.style.display='none'">
+        <img src="assets/images/logo-elemen/REPLACE_LOGO.svg"
+             alt="Logo Museum Setu Babakan"
+             onerror="this.style.display='none'">
         <span>SETU BABAKAN</span>
       </a>
 
       <nav class="nav-group right" aria-label="Navigasi Kanan">
-        <a href="pages/collection.html" class="nav-link" data-i18n="navCollection">Koleksi</a>
-        <a href="pages/gallery.html" class="nav-link" data-i18n="navGallery">Galeri</a>
-        <a href="pages/visitor-info.html" class="nav-link" data-i18n="navVisitor">Info Kunjungan</a>
+        <a href="pages/collection.html" class="nav-link" data-i18n="nav_collection">Koleksi</a>
+        <a href="pages/gallery.html" class="nav-link" data-i18n="nav_gallery">Galeri</a>
+        <a href="pages/visitor-info.html" class="nav-link" data-i18n="nav_visitor">Info Kunjungan</a>
 
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="de">DE</button>
+        <div class="lang-switch" role="group" aria-label="Pilih bahasa">
+          <button type="button" class="lang-btn active" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
         </div>
       </nav>
+
+      <button class="nav-toggle"
+              aria-label="Buka Menu"
+              data-i18n-aria="menu_open">☰</button>
     </div>
   </header>
 
   <!-- MOBILE MENU DRAWER -->
   <div class="mobile-menu">
-    <a href="index.html" class="nav-link">Beranda</a>
-    <a href="pages/about.html" class="nav-link">Tentang Museum</a>
-    <a href="pages/culture.html" class="nav-link">Budaya Betawi</a>
-    <a href="pages/collection.html" class="nav-link">Koleksi</a>
-    <a href="pages/gallery.html" class="nav-link">Galeri</a>
-    <a href="pages/visitor-info.html" class="nav-link">Info Kunjungan</a>
+    <a href="index.html" class="nav-link active" data-i18n="nav_home">Beranda</a>
+    <a href="pages/about.html" class="nav-link" data-i18n="nav_about">Tentang Museum</a>
+    <a href="pages/culture.html" class="nav-link" data-i18n="nav_culture">Budaya Betawi</a>
+    <a href="pages/collection.html" class="nav-link" data-i18n="nav_collection">Koleksi</a>
+    <a href="pages/gallery.html" class="nav-link" data-i18n="nav_gallery">Galeri</a>
+    <a href="pages/visitor-info.html" class="nav-link" data-i18n="nav_visitor">Info Kunjungan</a>
+
+    <div class="mobile-lang-switch lang-switch" role="group" aria-label="Pilih bahasa">
+      <button type="button" class="lang-btn active" data-lang="id" aria-pressed="true">ID</button>
+      <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+    </div>
   </div>
 
   <!-- 1. HERO SECTION -->
   <section class="hero-section">
     <div class="hero-bg">
-      <!-- ASSET_MUSEUM_HERO: Ganti dengan foto utama gedung/kawasan Museum Setu Babakan -->
-      <img src="assets/images/museum/Museum.png" alt="Museum Setu Babakan">
+      <!-- ASSET_MUSEUM_HERO -->
+      <img src="assets/images/museum/Museum.png"
+           alt="Museum Setu Babakan"
+           data-i18n-alt="hero_image_alt">
     </div>
+
     <div class="hero-overlay"></div>
 
     <div class="hero-content">
-      <!-- TEXT_HERO_EYEBROW: Ganti sub-label atas judul -->
-      <span class="eyebrow">Perkampungan Budaya Betawi • Jakarta Selatan</span>
-      <!-- TEXT_HERO_TITLE: Ganti judul utama hero -->
-      <h1>Merawat Ingatan, Merayakan Warisan Budaya Betawi</h1>
-      <!-- TEXT_HERO_DESCRIPTION: Ganti deskripsi singkat hero -->
-      <p>Ruang dokumentasi, edukasi, dan pelestarian sejarah, seni pertunjukan, kuliner, serta tradisi masyarakat Betawi di kawasan Setu Babakan.</p>
-      <a href="pages/collection.html" class="btn-pill btn-ivory">Jelajahi Koleksi</a>
+      <span class="eyebrow" data-i18n="hero_eyebrow">
+        Perkampungan Budaya Betawi • Jakarta Selatan
+      </span>
+
+      <h1 data-i18n="hero_title">
+        Merawat Ingatan, Merayakan Warisan Budaya Betawi
+      </h1>
+
+      <p data-i18n="hero_description">
+        Ruang dokumentasi, edukasi, dan pelestarian sejarah, seni pertunjukan,
+        kuliner, serta tradisi masyarakat Betawi di kawasan Setu Babakan.
+      </p>
+
+      <a href="pages/collection.html"
+         class="btn-pill btn-ivory"
+         data-i18n="hero_button">
+        Jelajahi Koleksi
+      </a>
     </div>
   </section>
 
   <!-- 2. INTRODUCTION MUSEUM -->
   <section class="section">
     <div class="container split-grid reveal">
+
       <div>
-        <span class="eyebrow">Pengantar Museum</span>
-        <!-- TEXT_ABOUT_HOME_TITLE: Ganti judul pengantar museum -->
-        <h2>Selamat Datang di Museum Setu Babakan</h2>
-        <!-- TEXT_ABOUT_HOME_DESC: Ganti paragraf pengantar tentang museum -->
-        <p style="margin-top: 1.25rem; margin-bottom: 1.75rem;">
-          Museum Setu Babakan hadir sebagai pusat informasi dan dokumentasi yang merekam perjalanan sejarah serta kekayaan tradisi Betawi. Melalui kurasi artefak, arsip seni, dan tata ruang edukatif, museum ini menghubungkan generasi masa kini dengan akar budaya Jakarta.
+        <span class="eyebrow" data-i18n="intro_eyebrow">Pengantar Museum</span>
+
+        <h2 data-i18n="intro_title">
+          Selamat Datang di Museum Setu Babakan
+        </h2>
+
+        <p style="margin-top: 1.25rem; margin-bottom: 1.75rem;"
+           data-i18n="intro_description">
+          Museum Setu Babakan hadir sebagai pusat informasi dan dokumentasi
+          yang merekam perjalanan sejarah serta kekayaan tradisi Betawi.
+          Melalui kurasi artefak, arsip seni, dan tata ruang edukatif,
+          museum ini menghubungkan generasi masa kini dengan akar budaya Jakarta.
         </p>
-        <a href="pages/about.html" class="link-arrow">Selengkapnya Tentang Museum <span>→</span></a>
+
+        <a href="pages/about.html" class="link-arrow">
+          <span data-i18n="intro_link">Selengkapnya Tentang Museum</span>
+          <span>→</span>
+        </a>
       </div>
 
-      <div class="img-frame ratio-landscape" data-placeholder-label="ASSET_MUSEUM_INTRO (16:10)">
-        <!-- ASSET_MUSEUM_INTRO: Ganti dengan foto fasad atau interior utama museum -->
-        <img src="assets/images/museum/Museum-2.png" alt="Interior Museum Setu Babakan">
+      <div class="img-frame ratio-landscape"
+           data-placeholder-label="ASSET_MUSEUM_INTRO (16:10)">
+        <!-- ASSET_MUSEUM_INTRO -->
+        <img src="assets/images/museum/Museum-2.png"
+             alt="Interior Museum Setu Babakan"
+             data-i18n-alt="intro_image_alt">
       </div>
+
     </div>
   </section>
 
-  <!-- 3. PREVIEW KATEGORI BUDAYA (4 PILAR BETAWI) -->
+  <!-- 3. PREVIEW KATEGORI BUDAYA -->
   <section class="section section-ivory-dark">
     <div class="container">
+
       <div class="section-header reveal">
         <div>
-          <span class="eyebrow">Eksplorasi Warisan</span>
-          <!-- TEXT_CULTURE_SECTION_TITLE: Ganti judul bagian kategori budaya -->
-          <h2>Ragam Budaya Betawi</h2>
+          <span class="eyebrow" data-i18n="culture_eyebrow">Eksplorasi Warisan</span>
+          <h2 data-i18n="culture_title">Ragam Budaya Betawi</h2>
         </div>
-        <a href="pages/culture.html" class="link-arrow">Lihat Semua Kategori <span>→</span></a>
+
+        <a href="pages/culture.html" class="link-arrow">
+          <span data-i18n="culture_link">Lihat Semua Kategori</span>
+          <span>→</span>
+        </a>
       </div>
 
       <div class="category-grid reveal">
-        <!-- Kategori 1: Acara Adat -->
+
+        <!-- KATEGORI 1: ACARA ADAT -->
         <div class="category-item">
           <div class="category-head">
-            <h3>Acara Adat</h3>
-            <a href="pages/culture.html#acara-adat" aria-label="Acara Adat">→</a>
+            <h3 data-i18n="category_customs">Acara Adat</h3>
+            <a href="pages/culture.html#acara-adat"
+               aria-label="Acara Adat"
+               data-i18n-aria="category_customs">→</a>
           </div>
-          <div class="img-frame ratio-landscape" data-placeholder-label="ASSET_ACARA_ADAT_PREVIEW">
-            <!-- ASSET_ACARA_ADAT_PREVIEW: Ganti foto thumbnail acara adat -->
-            <img src="assets/images/acara-adat/Acara-Betawi.png" alt="Acara Adat Betawi">
+
+          <div class="img-frame ratio-landscape"
+               data-placeholder-label="ASSET_ACARA_ADAT_PREVIEW">
+            <!-- ASSET_ACARA_ADAT_PREVIEW -->
+            <img src="assets/images/acara-adat/Acara-Betawi.png"
+                 alt="Acara Adat Betawi"
+                 data-i18n-alt="customs_image_alt">
           </div>
+
           <ul class="category-list">
-            <!-- TEXT_CULTURE_ACARA_LIST: Ganti daftar contoh tradisi adat -->
-            <li>Palang Pintu</li>
-            <li>Upacara Siklus Hidup</li>
-            <li>Tradisi Lebaran Betawi</li>
+            <li data-i18n="customs_1">Palang Pintu</li>
+            <li data-i18n="customs_2">Upacara Siklus Hidup</li>
+            <li data-i18n="customs_3">Tradisi Lebaran Betawi</li>
           </ul>
         </div>
 
-        <!-- Kategori 2: Makanan -->
+        <!-- KATEGORI 2: MAKANAN -->
         <div class="category-item">
           <div class="category-head">
-            <h3>Kuliner</h3>
-            <a href="pages/culture.html#makanan" aria-label="Kuliner Betawi">→</a>
+            <h3 data-i18n="category_food">Kuliner</h3>
+            <a href="pages/culture.html#makanan"
+               aria-label="Kuliner Betawi"
+               data-i18n-aria="category_food">→</a>
           </div>
-          <div class="img-frame ratio-landscape" data-placeholder-label="ASSET_MAKANAN_PREVIEW">
-            <!-- ASSET_MAKANAN_PREVIEW: Ganti foto thumbnail kuliner Betawi -->
-            <img src="assets/images/makanan/Kerak-Telor.jpeg" alt="Kuliner Khas Betawi">
+
+          <div class="img-frame ratio-landscape"
+               data-placeholder-label="ASSET_MAKANAN_PREVIEW">
+            <!-- ASSET_MAKANAN_PREVIEW -->
+            <img src="assets/images/makanan/Kerak-Telor.jpeg"
+                 alt="Kuliner Khas Betawi"
+                 data-i18n-alt="food_image_alt">
           </div>
+
           <ul class="category-list">
-            <!-- TEXT_CULTURE_MAKANAN_LIST: Ganti daftar contoh kuliner -->
-            <li>Kerak Telor & Bir Pletok</li>
-            <li>Sayur Babanci & Gabus Pucung</li>
-            <li>Kue Tradisional Betawi</li>
+            <li data-i18n="food_1">Kerak Telor & Bir Pletok</li>
+            <li data-i18n="food_2">Sayur Babanci & Gabus Pucung</li>
+            <li data-i18n="food_3">Kue Tradisional Betawi</li>
           </ul>
         </div>
 
-        <!-- Kategori 3: Pakaian Adat -->
+        <!-- KATEGORI 3: PAKAIAN ADAT -->
         <div class="category-item">
           <div class="category-head">
-            <h3>Pakaian Adat</h3>
-            <a href="pages/culture.html#pakaian-adat" aria-label="Pakaian Adat">→</a>
+            <h3 data-i18n="category_clothing">Pakaian Adat</h3>
+            <a href="pages/culture.html#pakaian-adat"
+               aria-label="Pakaian Adat"
+               data-i18n-aria="category_clothing">→</a>
           </div>
-          <div class="img-frame ratio-landscape" data-placeholder-label="ASSET_PAKAIAN_ADAT_PREVIEW">
-            <!-- ASSET_PAKAIAN_ADAT_PREVIEW: Ganti foto thumbnail pakaian adat -->
-            <img src="assets/images/pakaian-adat/Pakaian-2.png" alt="Pakaian Adat Betawi">
+
+          <div class="img-frame ratio-landscape"
+               data-placeholder-label="ASSET_PAKAIAN_ADAT_PREVIEW">
+            <!-- ASSET_PAKAIAN_ADAT_PREVIEW -->
+            <img src="assets/images/pakaian-adat/Pakaian-2.png"
+                 alt="Pakaian Adat Betawi"
+                 data-i18n-alt="clothing_image_alt">
           </div>
+
           <ul class="category-list">
-            <!-- TEXT_CULTURE_PAKAIAN_LIST: Ganti daftar contoh busana adat -->
-            <li>Baju Sadariah & Kebaya Encim</li>
-            <li>Busana Dandanan Care Haji</li>
-            <li>Rias Pengantin Betawi</li>
+            <li data-i18n="clothing_1">Baju Sadariah & Kebaya Encim</li>
+            <li data-i18n="clothing_2">Busana Dandanan Care Haji</li>
+            <li data-i18n="clothing_3">Rias Pengantin Betawi</li>
           </ul>
         </div>
 
-        <!-- Kategori 4: Tarian -->
+        <!-- KATEGORI 4: TARIAN -->
         <div class="category-item">
           <div class="category-head">
-            <h3>Seni Tari</h3>
-            <a href="pages/culture.html#tarian" aria-label="Seni Tari Betawi">→</a>
+            <h3 data-i18n="category_dance">Seni Tari</h3>
+            <a href="pages/culture.html#tarian"
+               aria-label="Seni Tari Betawi"
+               data-i18n-aria="category_dance">→</a>
           </div>
-          <div class="img-frame ratio-landscape" data-placeholder-label="ASSET_TARIAN_PREVIEW">
-            <!-- ASSET_TARIAN_PREVIEW: Ganti foto thumbnail tarian Betawi -->
-            <img src="assets/images/tarian/Tari-Adat.png" alt="Seni Tari Betawi">
+
+          <div class="img-frame ratio-landscape"
+               data-placeholder-label="ASSET_TARIAN_PREVIEW">
+            <!-- ASSET_TARIAN_PREVIEW -->
+            <img src="assets/images/tarian/Tari-Adat.png"
+                 alt="Seni Tari Betawi"
+                 data-i18n-alt="dance_image_alt">
           </div>
+
           <ul class="category-list">
-            <!-- TEXT_CULTURE_TARIAN_LIST: Ganti daftar contoh tarian -->
-            <li>Tari Topeng Betawi</li>
-            <li>Tari Yapong & Cokek</li>
-            <li>Tari Sirih Kuning</li>
+            <li data-i18n="dance_1">Tari Topeng Betawi</li>
+            <li data-i18n="dance_2">Tari Yapong & Cokek</li>
+            <li data-i18n="dance_3">Tari Sirih Kuning</li>
           </ul>
         </div>
+
       </div>
     </div>
   </section>
 
-  <!-- 4. FEATURED COLLECTION (Diambil otomatis dari js/data.js) -->
+  <!-- 4. FEATURED COLLECTION -->
   <section class="section">
     <div class="container">
+
       <div class="section-header reveal">
         <div>
-          <span class="eyebrow">Arsip & Artefak</span>
-          <!-- TEXT_COLLECTION_HOME_TITLE: Ganti judul bagian koleksi pilihan -->
-          <h2>Koleksi Pilihan</h2>
+          <span class="eyebrow" data-i18n="collection_eyebrow">Arsip & Artefak</span>
+          <h2 data-i18n="collection_title">Koleksi Pilihan</h2>
         </div>
-        <a href="pages/collection.html" class="link-arrow">Semua Koleksi <span>→</span></a>
+
+        <a href="pages/collection.html" class="link-arrow">
+          <span data-i18n="collection_link">Semua Koleksi</span>
+          <span>→</span>
+        </a>
       </div>
 
       <!-- Konten kartu koleksi dikelola di js/data.js -->
-      <div id="home-collection-grid" class="editorial-collection-grid reveal"></div>
+      <div id="home-collection-grid"
+           class="editorial-collection-grid reveal">
+      </div>
+
     </div>
   </section>
 
   <!-- 5. GALLERY PREVIEW -->
   <section class="section section-ivory-dark">
     <div class="container">
+
       <div class="section-header reveal">
         <div>
-          <span class="eyebrow">Dokumentasi Visual</span>
-          <!-- TEXT_GALLERY_HOME_TITLE: Ganti judul preview galeri -->
-          <h2>Galeri Kegiatan & Ruang</h2>
+          <span class="eyebrow" data-i18n="gallery_eyebrow">Dokumentasi Visual</span>
+          <h2 data-i18n="gallery_title">Galeri Kegiatan & Ruang</h2>
         </div>
-        <a href="pages/gallery.html" class="link-arrow">Buka Galeri Lengkap <span>→</span></a>
+
+        <a href="pages/gallery.html" class="link-arrow">
+          <span data-i18n="gallery_link">Buka Galeri Lengkap</span>
+          <span>→</span>
+        </a>
       </div>
 
       <!-- Konten galeri dikelola di js/data.js -->
       <div id="home-gallery-grid" class="gallery-grid reveal"></div>
+
     </div>
   </section>
 
   <!-- 6. VISITOR INFORMATION BANNER -->
   <section class="visitor-banner">
-    <div class="visitor-banner-media img-frame" data-placeholder-label="ASSET_MUSEUM_VISITOR (Foto Suasana Kunjungan)">
-      <!-- ASSET_MUSEUM_VISITOR: Ganti foto suasana kunjungan atau pintu masuk museum -->
-      <img src="assets/images/museum/REPLACE_VISITOR_BANNER.jpg" alt="Kunjungan Museum Setu Babakan">
+
+    <div class="visitor-banner-media img-frame"
+         data-placeholder-label="ASSET_MUSEUM_VISITOR (Foto Suasana Kunjungan)">
+      <!-- ASSET_MUSEUM_VISITOR -->
+      <img src="assets/images/museum/REPLACE_VISITOR_BANNER.jpg"
+           alt="Kunjungan Museum Setu Babakan"
+           data-i18n-alt="visitor_image_alt">
     </div>
 
     <div class="visitor-banner-info">
-      <span class="eyebrow" style="color: var(--color-gold);">Rencanakan Kunjungan</span>
-      <!-- TEXT_VISITOR_HOME_TITLE: Ganti judul info kunjungan -->
-      <h2>Informasi Pengunjung</h2>
+
+      <span class="eyebrow"
+            style="color: var(--color-gold);"
+            data-i18n="visitor_eyebrow">
+        Rencanakan Kunjungan
+      </span>
+
+      <h2 data-i18n="visitor_title">Informasi Pengunjung</h2>
 
       <table class="visitor-table">
-        <tr><th colspan="2">Jam Operasional</th></tr>
+
         <tr>
-          <!-- TEXT_VISITOR_DAYS: Ganti hari operasional -->
-          <td>[ISI HARI OPERASIONAL, mis. Selasa – Minggu]</td>
-          <!-- TEXT_VISITOR_HOURS: Ganti jam buka -->
-          <td>[ISI JAM OPERASIONAL, mis. 09.00 – 15.00 WIB]</td>
+          <th colspan="2" data-i18n="visitor_hours_heading">Jam Operasional</th>
         </tr>
-        <tr><th colspan="2">Tiket & Akses</th></tr>
+
         <tr>
-          <!-- TEXT_VISITOR_TICKET_LABEL: Ganti keterangan tiket -->
-          <td>Tiket Masuk Museum</td>
-          <!-- TEXT_VISITOR_TICKET_PRICE: Ganti informasi tarif / gratis -->
-          <td>[ISI INFORMASI TIKET]</td>
+          <td data-i18n="visitor_days">[ISI HARI OPERASIONAL, mis. Selasa – Minggu]</td>
+          <td data-i18n="visitor_hours">[ISI JAM OPERASIONAL, mis. 09.00 – 15.00 WIB]</td>
         </tr>
-        <tr><th colspan="2">Lokasi</th></tr>
+
         <tr>
-          <!-- TEXT_VISITOR_ADDRESS_SHORT: Ganti alamat ringkas -->
-          <td colspan="2">[ISI ALAMAT LENGKAP MUSEUM SETU BABAKAN]</td>
+          <th colspan="2" data-i18n="visitor_ticket_heading">Tiket & Akses</th>
         </tr>
+
+        <tr>
+          <td data-i18n="visitor_ticket_label">Tiket Masuk Museum</td>
+          <td data-i18n="visitor_ticket_price">[ISI INFORMASI TIKET]</td>
+        </tr>
+
+        <tr>
+          <th colspan="2" data-i18n="visitor_location_heading">Lokasi</th>
+        </tr>
+
+        <tr>
+          <td colspan="2" data-i18n="visitor_address">
+            [ISI ALAMAT LENGKAP MUSEUM SETU BABAKAN]
+          </td>
+        </tr>
+
       </table>
 
       <div>
-        <a href="pages/visitor-info.html" class="btn-pill btn-ivory">Panduan Kunjungan Lengkap</a>
+        <a href="pages/visitor-info.html"
+           class="btn-pill btn-ivory"
+           data-i18n="visitor_button">
+          Panduan Kunjungan Lengkap
+        </a>
       </div>
+
     </div>
   </section>
 
-  <!-- LIGHTBOX MODAL (Untuk Preview Galeri) -->
+  <!-- LIGHTBOX MODAL -->
   <div id="gallery-lightbox" class="lightbox" role="dialog" aria-modal="true">
     <div class="lightbox-inner">
+
       <div class="lightbox-img-wrap">
         <img id="lightbox-img" src="" alt="">
       </div>
+
       <div class="lightbox-details">
         <div>
           <h4 id="lightbox-title"></h4>
-          <p id="lightbox-caption" style="color: rgba(246,242,234,0.75); font-size: 0.9rem;"></p>
+          <p id="lightbox-caption"
+             style="color: rgba(246,242,234,0.75); font-size: 0.9rem;">
+          </p>
         </div>
+
         <div style="display: flex; gap: 0.5rem;">
-          <button id="lightbox-prev" class="lightbox-prev" aria-label="Sebelumnya">←</button>
-          <button id="lightbox-next" class="lightbox-next" aria-label="Berikutnya">→</button>
-          <button id="lightbox-close" class="lightbox-close" aria-label="Tutup">✕</button>
+          <button id="lightbox-prev"
+                  class="lightbox-prev"
+                  aria-label="Sebelumnya"
+                  data-i18n-aria="lightbox_prev">←</button>
+
+          <button id="lightbox-next"
+                  class="lightbox-next"
+                  aria-label="Berikutnya"
+                  data-i18n-aria="lightbox_next">→</button>
+
+          <button id="lightbox-close"
+                  class="lightbox-close"
+                  aria-label="Tutup"
+                  data-i18n-aria="lightbox_close">✕</button>
         </div>
       </div>
+
     </div>
   </div>
 
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container">
+
       <div class="footer-grid">
+
         <div class="footer-brand">
           <h3>Museum Setu Babakan</h3>
-          <!-- TEXT_FOOTER_ABOUT: Ganti deskripsi singkat di footer -->
-          <p>Media informasi, edukasi, dan dokumentasi warisan budaya Betawi di Perkampungan Budaya Betawi Setu Babakan.</p>
+
+          <p data-i18n="footer_description">
+            Media informasi, edukasi, dan dokumentasi warisan budaya Betawi
+            di Perkampungan Budaya Betawi Setu Babakan.
+          </p>
         </div>
 
         <div class="footer-col">
-          <h4>Navigasi</h4>
+          <h4 data-i18n="footer_navigation">Navigasi</h4>
           <ul>
-            <li><a href="index.html">Beranda</a></li>
-            <li><a href="pages/about.html">Tentang Museum</a></li>
-            <li><a href="pages/culture.html">Budaya Betawi</a></li>
-            <li><a href="pages/collection.html">Koleksi</a></li>
+            <li><a href="index.html" data-i18n="nav_home">Beranda</a></li>
+            <li><a href="pages/about.html" data-i18n="nav_about">Tentang Museum</a></li>
+            <li><a href="pages/culture.html" data-i18n="nav_culture">Budaya Betawi</a></li>
+            <li><a href="pages/collection.html" data-i18n="nav_collection">Koleksi</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Kunjungan</h4>
+          <h4 data-i18n="footer_visit">Kunjungan</h4>
           <ul>
-            <li><a href="pages/gallery.html">Galeri Dokumentasi</a></li>
-            <li><a href="pages/visitor-info.html">Jam Operasional</a></li>
-            <li><a href="pages/visitor-info.html#lokasi">Lokasi & Akses</a></li>
+            <li><a href="pages/gallery.html" data-i18n="footer_gallery">Galeri Dokumentasi</a></li>
+            <li><a href="pages/visitor-info.html" data-i18n="footer_hours">Jam Operasional</a></li>
+            <li><a href="pages/visitor-info.html#lokasi" data-i18n="footer_location">Lokasi & Akses</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Kontak & Alamat</h4>
+          <h4 data-i18n="footer_contact">Kontak & Alamat</h4>
           <ul>
-            <!-- TEXT_FOOTER_ADDRESS: Ganti alamat footer -->
-            <li>[ISI ALAMAT MUSEUM]</li>
-            <!-- TEXT_FOOTER_PHONE: Ganti nomor kontak -->
-            <li>[ISI NOMOR TELEPON / EMAIL]</li>
+            <!-- TEXT_FOOTER_ADDRESS -->
+            <li data-i18n="footer_address">[ISI ALAMAT MUSEUM]</li>
+            <!-- TEXT_FOOTER_PHONE -->
+            <li data-i18n="footer_phone">[ISI NOMOR TELEPON / EMAIL]</li>
           </ul>
         </div>
+
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Museum Setu Babakan. Dokumentasi Budaya Betawi.</span>
-        <span>Perkampungan Budaya Betawi</span>
+        <span data-i18n="footer_copyright">
+          © 2026 Museum Setu Babakan. Dokumentasi Budaya Betawi.
+        </span>
+
+        <span data-i18n="footer_region">
+          Perkampungan Budaya Betawi
+        </span>
       </div>
+
     </div>
   </footer>
 
+  <!-- EXISTING JAVASCRIPT -->
   <script src="js/data.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/gallery.js"></script>
   <script src="js/interactions.js"></script>
   <script src="js/main.js"></script>
+
+  <!-- LANGUAGE SYSTEM -->
+  <script>
+    const homeTranslations = {
+      id: {
+        page_title: "Museum Setu Babakan — Pusat Informasi & Dokumentasi Budaya Betawi",
+
+        nav_home: "Beranda",
+        nav_about: "Tentang Museum",
+        nav_culture: "Budaya Betawi",
+        nav_collection: "Koleksi",
+        nav_gallery: "Galeri",
+        nav_visitor: "Info Kunjungan",
+        menu_open: "Buka Menu",
+
+        hero_eyebrow: "Perkampungan Budaya Betawi • Jakarta Selatan",
+        hero_title: "Merawat Ingatan, Merayakan Warisan Budaya Betawi",
+        hero_description: "Ruang dokumentasi, edukasi, dan pelestarian sejarah, seni pertunjukan, kuliner, serta tradisi masyarakat Betawi di kawasan Setu Babakan.",
+        hero_button: "Jelajahi Koleksi",
+        hero_image_alt: "Museum Setu Babakan",
+
+        intro_eyebrow: "Pengantar Museum",
+        intro_title: "Selamat Datang di Museum Setu Babakan",
+        intro_description: "Museum Setu Babakan hadir sebagai pusat informasi dan dokumentasi yang merekam perjalanan sejarah serta kekayaan tradisi Betawi. Melalui kurasi artefak, arsip seni, dan tata ruang edukatif, museum ini menghubungkan generasi masa kini dengan akar budaya Jakarta.",
+        intro_link: "Selengkapnya Tentang Museum",
+        intro_image_alt: "Interior Museum Setu Babakan",
+
+        culture_eyebrow: "Eksplorasi Warisan",
+        culture_title: "Ragam Budaya Betawi",
+        culture_link: "Lihat Semua Kategori",
+
+        category_customs: "Acara Adat",
+        customs_1: "Palang Pintu",
+        customs_2: "Upacara Siklus Hidup",
+        customs_3: "Tradisi Lebaran Betawi",
+        customs_image_alt: "Acara Adat Betawi",
+
+        category_food: "Kuliner",
+        food_1: "Kerak Telor & Bir Pletok",
+        food_2: "Sayur Babanci & Gabus Pucung",
+        food_3: "Kue Tradisional Betawi",
+        food_image_alt: "Kuliner Khas Betawi",
+
+        category_clothing: "Pakaian Adat",
+        clothing_1: "Baju Sadariah & Kebaya Encim",
+        clothing_2: "Busana Dandanan Care Haji",
+        clothing_3: "Rias Pengantin Betawi",
+        clothing_image_alt: "Pakaian Adat Betawi",
+
+        category_dance: "Seni Tari",
+        dance_1: "Tari Topeng Betawi",
+        dance_2: "Tari Yapong & Cokek",
+        dance_3: "Tari Sirih Kuning",
+        dance_image_alt: "Seni Tari Betawi",
+
+        collection_eyebrow: "Arsip & Artefak",
+        collection_title: "Koleksi Pilihan",
+        collection_link: "Semua Koleksi",
+
+        gallery_eyebrow: "Dokumentasi Visual",
+        gallery_title: "Galeri Kegiatan & Ruang",
+        gallery_link: "Buka Galeri Lengkap",
+
+        visitor_image_alt: "Kunjungan Museum Setu Babakan",
+        visitor_eyebrow: "Rencanakan Kunjungan",
+        visitor_title: "Informasi Pengunjung",
+        visitor_hours_heading: "Jam Operasional",
+        visitor_days: "[ISI HARI OPERASIONAL, mis. Selasa – Minggu]",
+        visitor_hours: "[ISI JAM OPERASIONAL, mis. 09.00 – 15.00 WIB]",
+        visitor_ticket_heading: "Tiket & Akses",
+        visitor_ticket_label: "Tiket Masuk Museum",
+        visitor_ticket_price: "[ISI INFORMASI TIKET]",
+        visitor_location_heading: "Lokasi",
+        visitor_address: "[ISI ALAMAT LENGKAP MUSEUM SETU BABAKAN]",
+        visitor_button: "Panduan Kunjungan Lengkap",
+
+        lightbox_prev: "Sebelumnya",
+        lightbox_next: "Berikutnya",
+        lightbox_close: "Tutup",
+
+        footer_description: "Media informasi, edukasi, dan dokumentasi warisan budaya Betawi di Perkampungan Budaya Betawi Setu Babakan.",
+        footer_navigation: "Navigasi",
+        footer_visit: "Kunjungan",
+        footer_gallery: "Galeri Dokumentasi",
+        footer_hours: "Jam Operasional",
+        footer_location: "Lokasi & Akses",
+        footer_contact: "Kontak & Alamat",
+        footer_address: "[ISI ALAMAT MUSEUM]",
+        footer_phone: "[ISI NOMOR TELEPON / EMAIL]",
+        footer_copyright: "© 2026 Museum Setu Babakan. Dokumentasi Budaya Betawi.",
+        footer_region: "Perkampungan Budaya Betawi"
+      },
+
+      de: {
+        page_title: "Museum Setu Babakan — Informations- und Dokumentationszentrum der Betawi-Kultur",
+
+        nav_home: "Startseite",
+        nav_about: "Über das Museum",
+        nav_culture: "Betawi-Kultur",
+        nav_collection: "Sammlung",
+        nav_gallery: "Galerie",
+        nav_visitor: "Besucherinformationen",
+        menu_open: "Menü öffnen",
+
+        hero_eyebrow: "Betawi-Kulturviertel • Südjakarta",
+        hero_title: "Erinnerungen bewahren, das kulturelle Erbe der Betawi feiern",
+        hero_description: "Ein Ort für Dokumentation, Bildung und den Erhalt der Geschichte, darstellenden Künste, Kulinarik und Traditionen der Betawi-Gemeinschaft in Setu Babakan.",
+        hero_button: "Sammlung entdecken",
+        hero_image_alt: "Museum Setu Babakan",
+
+        intro_eyebrow: "Einführung in das Museum",
+        intro_title: "Willkommen im Museum Setu Babakan",
+        intro_description: "Das Museum Setu Babakan ist ein Informations- und Dokumentationszentrum, das die historische Entwicklung und die vielfältigen Traditionen der Betawi festhält. Durch die Präsentation von Artefakten, Kunstarchiven und pädagogisch gestalteten Ausstellungsräumen verbindet das Museum die heutige Generation mit den kulturellen Wurzeln Jakartas.",
+        intro_link: "Mehr über das Museum",
+        intro_image_alt: "Innenansicht des Museums Setu Babakan",
+
+        culture_eyebrow: "Kulturelles Erbe entdecken",
+        culture_title: "Die Vielfalt der Betawi-Kultur",
+        culture_link: "Alle Kategorien ansehen",
+
+        category_customs: "Traditionelle Bräuche",
+        customs_1: "Palang Pintu – Traditioneller Hochzeitsbrauch",
+        customs_2: "Rituale im Lebenszyklus",
+        customs_3: "Betawi-Lebaran-Tradition",
+        customs_image_alt: "Traditionelle Betawi-Bräuche",
+
+        category_food: "Kulinarik",
+        food_1: "Kerak Telor & Bir Pletok",
+        food_2: "Sayur Babanci & Gabus Pucung",
+        food_3: "Traditionelle Betawi-Süßspeisen",
+        food_image_alt: "Typische Betawi-Spezialitäten",
+
+        category_clothing: "Traditionelle Kleidung",
+        clothing_1: "Baju Sadariah & Kebaya Encim",
+        clothing_2: "Traditionelle Kleidung Care Haji",
+        clothing_3: "Traditionelle Betawi-Brautkleidung",
+        clothing_image_alt: "Traditionelle Betawi-Kleidung",
+
+        category_dance: "Tanzkunst",
+        dance_1: "Betawi-Maskentanz",
+        dance_2: "Yapong- & Cokek-Tanz",
+        dance_3: "Sirih-Kuning-Tanz",
+        dance_image_alt: "Traditioneller Betawi-Tanz",
+
+        collection_eyebrow: "Archive & Artefakte",
+        collection_title: "Ausgewählte Sammlungsstücke",
+        collection_link: "Alle Sammlungsstücke",
+
+        gallery_eyebrow: "Visuelle Dokumentation",
+        gallery_title: "Galerie der Aktivitäten & Räumlichkeiten",
+        gallery_link: "Gesamte Galerie ansehen",
+
+        visitor_image_alt: "Besuch im Museum Setu Babakan",
+        visitor_eyebrow: "Planen Sie Ihren Besuch",
+        visitor_title: "Besucherinformationen",
+        visitor_hours_heading: "Öffnungszeiten",
+        visitor_days: "[ÖFFNUNGSTAGE EINGEBEN, z. B. Dienstag – Sonntag]",
+        visitor_hours: "[ÖFFNUNGSZEITEN EINGEBEN, z. B. 09:00–15:00 WIB]",
+        visitor_ticket_heading: "Eintritt & Zugang",
+        visitor_ticket_label: "Eintritt ins Museum",
+        visitor_ticket_price: "[EINTRITTSINFORMATIONEN EINGEBEN]",
+        visitor_location_heading: "Standort",
+        visitor_address: "[VOLLSTÄNDIGE ADRESSE DES MUSEUMS SETU BABAKAN EINGEBEN]",
+        visitor_button: "Vollständiger Besucherleitfaden",
+
+        lightbox_prev: "Vorheriges Bild",
+        lightbox_next: "Nächstes Bild",
+        lightbox_close: "Schließen",
+
+        footer_description: "Informations-, Bildungs- und Dokumentationsmedium für das kulturelle Erbe der Betawi im Betawi-Kulturviertel Setu Babakan.",
+        footer_navigation: "Navigation",
+        footer_visit: "Besuch",
+        footer_gallery: "Dokumentationsgalerie",
+        footer_hours: "Öffnungszeiten",
+        footer_location: "Standort & Anfahrt",
+        footer_contact: "Kontakt & Adresse",
+        footer_address: "[MUSEUMSADRESSE EINGEBEN]",
+        footer_phone: "[TELEFONNUMMER / E-MAIL EINGEBEN]",
+        footer_copyright: "© 2026 Museum Setu Babakan. Dokumentation der Betawi-Kultur.",
+        footer_region: "Betawi-Kulturviertel"
+      }
+    };
+
+    function setHomeLanguage(lang) {
+      if (!homeTranslations[lang]) return;
+
+      const translations = homeTranslations[lang];
+
+      document.documentElement.lang = lang;
+      document.title = translations.page_title;
+
+      // Terjemahkan teks tanpa menghapus elemen HTML di dalamnya.
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+
+        if (translations[key] === undefined) return;
+
+        const textNode = Array.from(element.childNodes).find(node =>
+          node.nodeType === Node.TEXT_NODE && node.textContent.trim()
+        );
+
+        if (textNode) {
+          textNode.textContent = translations[key];
+        } else if (!element.children.length) {
+          element.textContent = translations[key];
+        }
+      });
+
+      // Terjemahkan atribut aria-label.
+      document.querySelectorAll("[data-i18n-aria]").forEach(element => {
+        const key = element.dataset.i18nAria;
+
+        if (translations[key] !== undefined) {
+          element.setAttribute("aria-label", translations[key]);
+        }
+      });
+
+      // Terjemahkan atribut alt gambar.
+      document.querySelectorAll("[data-i18n-alt]").forEach(element => {
+        const key = element.dataset.i18nAlt;
+
+        if (translations[key] !== undefined) {
+          element.setAttribute("alt", translations[key]);
+        }
+      });
+
+      // Perbarui status tombol bahasa desktop dan mobile.
+      document.querySelectorAll(".lang-btn").forEach(button => {
+        const isActive = button.dataset.lang === lang;
+
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+
+      // Simpan pilihan bahasa.
+      localStorage.setItem("setuBabakanLanguage", lang);
+
+      // Beri tahu script konten dinamis bahwa bahasa telah berubah.
+      window.dispatchEvent(
+        new CustomEvent("setuBabakanLanguageChanged", {
+          detail: { language: lang }
+        })
+      );
+    }
+
+    // Event tombol bahasa.
+    document.querySelectorAll(".lang-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        setHomeLanguage(button.dataset.lang);
+      });
+    });
+
+    // Gunakan bahasa yang terakhir dipilih.
+    const savedLanguage =
+      localStorage.getItem("setuBabakanLanguage") || "id";
+
+    setHomeLanguage(savedLanguage);
+  </script>
+
 </body>
 </html>
