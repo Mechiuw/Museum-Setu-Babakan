@@ -286,6 +286,7 @@
   </section>
 
   <!-- 4. FEATURED COLLECTION -->
+  <!-- 4. FEATURED COLLECTION -->
   <section class="section">
     <div class="container">
 
@@ -301,9 +302,81 @@
         </a>
       </div>
 
-      <!-- Collection cards managed in js/data.js -->
-      <div id="home-collection-grid"
-           class="editorial-collection-grid reveal">
+      <div id="home-collection-grid" class="editorial-collection-grid reveal">
+        <article class="collection-card">
+          <div class="img-frame ratio-landscape">
+            <img src="assets/images/acara-adat/palang.png" alt="Palang Pintu" data-i18n-alt="feat_col_1_title">
+          </div>
+          <div class="collection-card-body">
+            <span class="eyebrow" data-i18n="feat_col_1_tag">Traditional Customs</span>
+            <h3 data-i18n="feat_col_1_title">Palang Pintu</h3>
+            <p data-i18n="feat_col_1_desc">Betawi wedding threshold ceremony combining pantun poetry, Beksi silat, and Sike recitation.</p>
+          </div>
+        </article>
+
+        <article class="collection-card">
+          <div class="img-frame ratio-landscape">
+            <img src="assets/images/pakaian-adat/Pakaian-2.png" alt="Dandanan Care Haji" data-i18n-alt="feat_col_2_title">
+          </div>
+          <div class="collection-card-body">
+            <span class="eyebrow" data-i18n="feat_col_2_tag">Traditional Attire</span>
+            <h3 data-i18n="feat_col_2_title">Dandanan Care Haji</h3>
+            <p data-i18n="feat_col_2_desc">Ceremonial Betawi attire reflecting maritime heritage and refined formal elegance.</p>
+          </div>
+        </article>
+
+        <article class="collection-card">
+          <div class="img-frame ratio-landscape">
+            <img src="assets/images/tarian/Tari-Adat.png" alt="Tari Topeng Betawi" data-i18n-alt="feat_col_3_title">
+          </div>
+          <div class="collection-card-body">
+            <span class="eyebrow" data-i18n="feat_col_3_tag">Dance Arts</span>
+            <h3 data-i18n="feat_col_3_title">Tari Topeng Betawi</h3>
+            <p data-i18n="feat_col_3_desc">Expressive mask dance heritage portraying character archetypes and Betawi folklore.</p>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. GALLERY PREVIEW -->
+  <section class="section section-ivory-dark">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <div>
+          <span class="eyebrow" data-i18n="gallery_eyebrow">Visual Documentation</span>
+          <h2 data-i18n="gallery_title">Activities & Spaces Gallery</h2>
+        </div>
+
+        <a href="pages/gallery.html" class="link-arrow">
+          <span data-i18n="gallery_link">Open Full Gallery</span>
+          <span>→</span>
+        </a>
+      </div>
+
+      <div id="home-gallery-grid" class="gallery-grid reveal">
+        <figure class="gallery-item">
+          <div class="img-frame ratio-landscape">
+            <img src="assets/images/acara-adat/acara1.png" alt="Betawi Cultural Ceremony" data-i18n-alt="gal_prev_1_title">
+          </div>
+          <figcaption data-i18n="gal_prev_1_title">Betawi Cultural Ceremony</figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <div class="img-frame ratio-landscape">
+            <img src="assets/images/acara-adat/sun.png" alt="Sunatan Procession" data-i18n-alt="gal_prev_2_title">
+          </div>
+          <figcaption data-i18n="gal_prev_2_title">Sunatan Procession</figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <div class="img-frame ratio-landscape">
+            <img src="assets/images/makanan/Kerak-Telor.jpeg" alt="Kerak Telor Heritage Stall" data-i18n-alt="gal_prev_3_title">
+          </div>
+          <figcaption data-i18n="gal_prev_3_title">Kerak Telor Heritage Stall</figcaption>
+        </figure>
       </div>
 
     </div>
@@ -499,6 +572,34 @@
     const homeTranslations = {
       en: {
         page_title: "Setu Babakan Museum — Betawi Cultural Information & Documentation Center",
+        
+        // Di dalam homeTranslations.en:
+        feat_col_1_tag: "Traditional Customs",
+        feat_col_1_title: "Palang Pintu",
+        feat_col_1_desc: "Betawi wedding threshold ceremony combining pantun poetry, Beksi silat, and Sike recitation.",
+        feat_col_2_tag: "Traditional Attire",
+        feat_col_2_title: "Dandanan Care Haji",
+        feat_col_2_desc: "Ceremonial Betawi attire reflecting maritime heritage and refined formal elegance.",
+        feat_col_3_tag: "Dance Arts",
+        feat_col_3_title: "Tari Topeng Betawi",
+        feat_col_3_desc: "Expressive mask dance heritage portraying character archetypes and Betawi folklore.",
+        gal_prev_1_title: "Betawi Cultural Ceremony",
+        gal_prev_2_title: "Sunatan Procession",
+        gal_prev_3_title: "Kerak Telor Heritage Stall",
+
+        // Di dalam homeTranslations.de:
+        feat_col_1_tag: "Traditionelle Bräuche",
+        feat_col_1_title: "Palang Pintu",
+        feat_col_1_desc: "Betawi-Hochzeitszeremonie an der Schwelle mit Pantun-Poesie, Beksi-Silat und Sike-Rezitation.",
+        feat_col_2_tag: "Traditionelle Kleidung",
+        feat_col_2_title: "Dandanan Care Haji",
+        feat_col_2_desc: "Zeremonielle Betawi-Kleidung als Zeugnis maritimer Tradition und festlicher Eleganz.",
+        feat_col_3_tag: "Tanzkunst",
+        feat_col_3_title: "Tari Topeng Betawi",
+        feat_col_3_desc: "Ausdrucksstarker Maskentanz über menschliche Charaktertypen und Betawi-Überlieferungen.",
+        gal_prev_1_title: "Betawi-Kulturzeremonie",
+        gal_prev_2_title: "Sunatan-Festzug",
+        gal_prev_3_title: "Kerak-Telor-Traditionsstand",
 
         nav_home: "Home",
         nav_about: "About Museum",
