@@ -1,129 +1,125 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Koleksi — Museum Setu Babakan</title>
+  <title data-i18n="page_title">Collection — Setu Babakan Museum</title>
 
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
 
-  
-<style>
-  /* Language switcher: mengikuti halaman About dan Culture */
-  .lang-switch {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-left: 14px;
-  }
-
-  .lang-btn {
-    cursor: pointer;
-    border: 1px solid currentColor;
-    background: transparent;
-    color: inherit;
-    border-radius: 999px;
-    padding: 6px 10px;
-    font: inherit;
-    font-size: .75rem;
-    line-height: 1;
-    opacity: .65;
-    transition: opacity .2s ease, background .2s ease, color .2s ease;
-  }
-
-  .lang-btn:hover,
-  .lang-btn.active {
-    opacity: 1;
-  }
-
-  .lang-btn.active {
-    background: var(--color-gold, #b18a4a);
-    border-color: var(--color-gold, #b18a4a);
-    color: #fff;
-  }
-
-  .mobile-lang-switch {
-    display: flex;
-    gap: 8px;
-    padding: 14px 20px;
-  }
-
-  @media (max-width: 900px) {
-    .nav-group.right .lang-switch {
-      display: none;
+  <style>
+    /* Language switcher: matching About and Culture pages */
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 14px;
     }
-  }
-</style>
 
+    .lang-btn {
+      cursor: pointer;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: .75rem;
+      line-height: 1;
+      opacity: .65;
+      transition: opacity .2s ease, background .2s ease, color .2s ease;
+    }
+
+    .lang-btn:hover,
+    .lang-btn.active {
+      opacity: 1;
+    }
+
+    .lang-btn.active {
+      background: var(--color-gold, #b18a4a);
+      border-color: var(--color-gold, #b18a4a);
+      color: #fff;
+    }
+
+    .mobile-lang-switch {
+      display: flex;
+      gap: 8px;
+      padding: 14px 20px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-group.right .lang-switch {
+        display: none;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  
-<header class="site-header header-solid">
-  <div class="container nav-wrapper">
+  <header class="site-header header-solid">
+    <div class="container nav-wrapper">
 
-    <nav class="nav-group" aria-label="Navigasi utama">
-      <a href="../index.html" class="nav-link" data-i18n="nav_home">Beranda</a>
-      <a href="about.html" class="nav-link" data-i18n="nav_about">Tentang Museum</a>
-      <a href="culture.html" class="nav-link" data-i18n="nav_culture">Budaya Betawi</a>
-    </nav>
+      <nav class="nav-group" aria-label="Main navigation">
+        <a href="../index.html" class="nav-link" data-i18n="nav_home">Home</a>
+        <a href="about.html" class="nav-link" data-i18n="nav_about">About Museum</a>
+        <a href="culture.html" class="nav-link" data-i18n="nav_culture">Betawi Culture</a>
+      </nav>
 
-    <a href="../index.html" class="brand-logo">
-      <!-- ASSET_LOGO: Ganti logo resmi -->
-      <img
-        src="../assets/images/logo-elemen/REPLACE_LOGO.svg"
-        alt="Logo Museum"
-        onerror="this.style.display='none'"
-      >
-      <span>SETU BABAKAN</span>
-    </a>
+      <a href="../index.html" class="brand-logo">
+        <!-- ASSET_LOGO: Replace with official logo -->
+        <img
+          src="../assets/images/logo-elemen/REPLACE_LOGO.svg"
+          alt="Museum Logo"
+          onerror="this.style.display='none'"
+        >
+        <span>SETU BABAKAN</span>
+      </a>
 
-    <nav class="nav-group right" aria-label="Navigasi dan bahasa">
-      <a href="collection.html" class="nav-link active" data-i18n="nav_collection">Koleksi</a>
-      <a href="gallery.html" class="nav-link" data-i18n="nav_gallery">Galeri</a>
-      <a href="visitor-info.html" class="nav-link" data-i18n="nav_visitor">Info Kunjungan</a>
+      <nav class="nav-group right" aria-label="Navigation and language">
+        <a href="collection.html" class="nav-link active" data-i18n="nav_collection">Collection</a>
+        <a href="gallery.html" class="nav-link" data-i18n="nav_gallery">Gallery</a>
+        <a href="visitor-info.html" class="nav-link" data-i18n="nav_visitor">Visitor Info</a>
 
-      <div class="lang-switch" role="group" aria-label="Pilih bahasa">
-        <button
-          type="button"
-          class="lang-btn active"
-          data-lang="id"
-          aria-pressed="true"
-        >ID</button>
+        <div class="lang-switch" role="group" aria-label="Select language">
+          <button
+            type="button"
+            class="lang-btn active"
+            data-lang="en"
+            aria-pressed="true"
+          >EN</button>
 
-        <button
-          type="button"
-          class="lang-btn"
-          data-lang="de"
-          aria-pressed="false"
-        >DE</button>
-      </div>
-    </nav>
+          <button
+            type="button"
+            class="lang-btn"
+            data-lang="de"
+            aria-pressed="false"
+          >DE</button>
+        </div>
+      </nav>
 
-    <button
-      class="nav-toggle"
-      aria-label="Buka Menu"
-      data-i18n-aria="menu_open"
-    >☰</button>
+      <button
+        class="nav-toggle"
+        aria-label="Open Menu"
+        data-i18n-aria="menu_open"
+      >☰</button>
 
-  </div>
-</header>
-
+    </div>
+  </header>
 
   <div class="mobile-menu">
-    <a href="../index.html" class="nav-link" data-i18n="nav_home">Beranda</a>
-    <a href="about.html" class="nav-link" data-i18n="nav_about">Tentang Museum</a>
-    <a href="culture.html" class="nav-link" data-i18n="nav_culture">Budaya Betawi</a>
-    <a href="collection.html" class="nav-link" data-i18n="nav_collection">Koleksi</a>
-    <a href="gallery.html" class="nav-link" data-i18n="nav_gallery">Galeri</a>
-    <a href="visitor-info.html" class="nav-link" data-i18n="nav_visitor">Info Kunjungan</a>
+    <a href="../index.html" class="nav-link" data-i18n="nav_home">Home</a>
+    <a href="about.html" class="nav-link" data-i18n="nav_about">About Museum</a>
+    <a href="culture.html" class="nav-link" data-i18n="nav_culture">Betawi Culture</a>
+    <a href="collection.html" class="nav-link active" data-i18n="nav_collection">Collection</a>
+    <a href="gallery.html" class="nav-link" data-i18n="nav_gallery">Gallery</a>
+    <a href="visitor-info.html" class="nav-link" data-i18n="nav_visitor">Visitor Info</a>
 
     <div class="mobile-lang-switch" role="group" aria-label="Language switcher">
-      <button type="button" class="lang-btn active" data-lang="id">ID</button>
-      <button type="button" class="lang-btn" data-lang="de">DE</button>
+      <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
     </div>
   </div>
 
@@ -131,17 +127,17 @@
     <div class="container">
 
       <span class="eyebrow" data-i18n="collection_eyebrow">
-        Katalog Dokumentasi
+        Documentation Catalog
       </span>
 
-      <!-- TEXT_COLLECTION_PAGE_TITLE: Ganti judul halaman koleksi -->
+      <!-- TEXT_COLLECTION_PAGE_TITLE: Replace collection page title -->
       <h1 data-i18n="collection_title">
-        Koleksi & Arsip Museum
+        Museum Collection &amp; Archives
       </h1>
 
-      <!-- TEXT_COLLECTION_PAGE_LEAD: Ganti deskripsi katalog koleksi -->
+      <!-- TEXT_COLLECTION_PAGE_LEAD: Replace collection catalog description -->
       <p data-i18n="collection_lead">
-        Kumpulan dokumentasi artefak, busana adat, seni pertunjukan, dan warisan kuliner Betawi yang dikurasi untuk tujuan edukasi.
+        A curated documentation collection of Betawi artifacts, traditional attire, performing arts, and culinary heritage compiled for educational purposes.
       </p>
 
     </div>
@@ -150,11 +146,11 @@
   <section class="section">
     <div class="container">
 
-      <!-- Filter Kategori Koleksi -->
+      <!-- Collection Category Filter -->
       <div
         class="filter-bar"
         role="group"
-        aria-label="Filter Koleksi"
+        aria-label="Filter Collection"
         data-i18n-aria="filter_label"
       >
         <button
@@ -162,7 +158,7 @@
           data-collection-filter="all"
           data-i18n="filter_all"
         >
-          Semua Koleksi
+          All Collections
         </button>
 
         <button
@@ -170,7 +166,7 @@
           data-collection-filter="acara-adat"
           data-i18n="filter_ceremony"
         >
-          Acara Adat
+          Traditional Customs
         </button>
 
         <button
@@ -178,7 +174,7 @@
           data-collection-filter="pakaian-adat"
           data-i18n="filter_clothing"
         >
-          Pakaian Adat
+          Traditional Attire
         </button>
 
         <button
@@ -186,7 +182,7 @@
           data-collection-filter="tarian"
           data-i18n="filter_dance"
         >
-          Seni Tari
+          Dance Arts
         </button>
 
         <button
@@ -194,7 +190,7 @@
           data-collection-filter="makanan"
           data-i18n="filter_food"
         >
-          Kuliner
+          Cuisine
         </button>
 
         <button
@@ -202,11 +198,11 @@
           data-collection-filter="museum"
           data-i18n="filter_artifact"
         >
-          Artefak Museum
+          Museum Artifacts
         </button>
       </div>
 
-      <!-- Grid Koleksi Editorial (Data di-load otomatis dari js/data.js) -->
+      <!-- Editorial Collection Grid (Data loaded automatically from js/data.js) -->
       <div id="full-collection-grid" class="editorial-collection-grid"></div>
 
     </div>
@@ -217,7 +213,7 @@
       <div class="footer-bottom" style="border-top: none; padding-top: 0;">
 
         <span data-i18n="footer_copyright">
-          © 2026 Museum Setu Babakan.
+          © 2026 Setu Babakan Museum.
         </span>
 
         <a
@@ -225,7 +221,7 @@
           style="color: var(--color-gold);"
           data-i18n="footer_gallery"
         >
-          Buka Galeri Foto →
+          Open Photo Gallery →
         </a>
 
       </div>
@@ -241,37 +237,41 @@
   <script>
     /* =========================================
        LANGUAGE TRANSLATION
-       Indonesian / German
+       English / German
     ========================================= */
 
     const translations = {
-      id: {
-        nav_home: "Beranda",
-        nav_about: "Tentang Museum",
-        nav_culture: "Budaya Betawi",
-        nav_collection: "Koleksi",
-        nav_gallery: "Galeri",
-        nav_visitor: "Info Kunjungan",
+      en: {
+        page_title: "Collection — Setu Babakan Museum",
 
-        menu_open: "Buka Menu",
+        nav_home: "Home",
+        nav_about: "About Museum",
+        nav_culture: "Betawi Culture",
+        nav_collection: "Collection",
+        nav_gallery: "Gallery",
+        nav_visitor: "Visitor Info",
 
-        collection_eyebrow: "Katalog Dokumentasi",
-        collection_title: "Koleksi & Arsip Museum",
-        collection_lead: "Kumpulan dokumentasi artefak, busana adat, seni pertunjukan, dan warisan kuliner Betawi yang dikurasi untuk tujuan edukasi.",
+        menu_open: "Open Menu",
 
-        filter_label: "Filter Koleksi",
-        filter_all: "Semua Koleksi",
-        filter_ceremony: "Acara Adat",
-        filter_clothing: "Pakaian Adat",
-        filter_dance: "Seni Tari",
-        filter_food: "Kuliner",
-        filter_artifact: "Artefak Museum",
+        collection_eyebrow: "Documentation Catalog",
+        collection_title: "Museum Collection & Archives",
+        collection_lead: "A curated documentation collection of Betawi artifacts, traditional attire, performing arts, and culinary heritage compiled for educational purposes.",
 
-        footer_copyright: "© 2026 Museum Setu Babakan.",
-        footer_gallery: "Buka Galeri Foto →"
+        filter_label: "Filter Collection",
+        filter_all: "All Collections",
+        filter_ceremony: "Traditional Customs",
+        filter_clothing: "Traditional Attire",
+        filter_dance: "Dance Arts",
+        filter_food: "Cuisine",
+        filter_artifact: "Museum Artifacts",
+
+        footer_copyright: "© 2026 Setu Babakan Museum.",
+        footer_gallery: "Open Photo Gallery →"
       },
 
       de: {
+        page_title: "Sammlung — Museum Setu Babakan",
+
         nav_home: "Startseite",
         nav_about: "Über das Museum",
         nav_culture: "Betawi-Kultur",
@@ -287,10 +287,10 @@
 
         filter_label: "Sammlung filtern",
         filter_all: "Alle Sammlungen",
-        filter_ceremony: "Traditionelle Zeremonien",
+        filter_ceremony: "Traditionelle Bräuche",
         filter_clothing: "Traditionelle Kleidung",
         filter_dance: "Tanzkunst",
-        filter_food: "Kulinarisches",
+        filter_food: "Kulinarik",
         filter_artifact: "Museumsartefakte",
 
         footer_copyright: "© 2026 Museum Setu Babakan.",
@@ -308,6 +308,7 @@
       const dictionary = translations[lang];
 
       document.documentElement.lang = lang;
+      document.title = dictionary.page_title;
 
       // Translate all static text
       document.querySelectorAll("[data-i18n]").forEach(element => {
@@ -327,19 +328,17 @@
         }
       });
 
-      // Update active language buttons
+      // Update active language buttons and aria-pressed state
       document.querySelectorAll(".lang-btn").forEach(button => {
-        button.classList.toggle(
-          "active",
-          button.dataset.lang === lang
-        );
+        const isActive = button.dataset.lang === lang;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
       });
 
       // Save selected language
       localStorage.setItem("setuBabakanLanguage", lang);
 
       // Notify other scripts about language changes.
-      // gallery.js can listen to this event to translate dynamic collection cards.
       document.dispatchEvent(
         new CustomEvent("setuBabakanLanguageChanged", {
           detail: { language: lang }
@@ -362,7 +361,7 @@
     ========================================= */
 
     const savedLanguage =
-      localStorage.getItem("setuBabakanLanguage") || "id";
+      localStorage.getItem("setuBabakanLanguage") || "en";
 
     setLanguage(savedLanguage);
   </script>
