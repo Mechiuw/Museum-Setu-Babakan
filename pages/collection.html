@@ -54,6 +54,252 @@
         display: none;
       }
     }
+
+    /* =========================================
+       BETAWI CUSTOMS ARTICLE SLIDER & PARTITIONS
+    ========================================= */
+    .archive-partition-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(177, 138, 74, 0.3);
+    }
+
+    .archive-partition-meta {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-gold, #b18a4a);
+      font-weight: 600;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      cursor: pointer;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(177, 138, 74, 0.45);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 0.875rem;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--color-gold, #b18a4a);
+    }
+
+    .filter-btn.active {
+      background: var(--color-gold, #b18a4a);
+      border-color: var(--color-gold, #b18a4a);
+      color: #fff;
+    }
+
+    .customs-slider-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid rgba(177, 138, 74, 0.25);
+      background: var(--color-surface, #faf8f4);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+    }
+
+    .customs-slider-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+      width: 100%;
+    }
+
+    .customs-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      min-height: 460px;
+    }
+
+    .slide-visual {
+      position: relative;
+      background: #1f1b16;
+      min-height: 300px;
+      overflow: hidden;
+    }
+
+    .slide-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .customs-slide:hover .slide-visual img {
+      transform: scale(1.03);
+    }
+
+    .slide-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(24, 20, 16, 0.82);
+      color: #f4e6cc;
+      border: 1px solid rgba(177, 138, 74, 0.5);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+    }
+
+    .slide-content {
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .slide-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-gold, #b18a4a);
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .slide-title {
+      font-size: clamp(1.5rem, 2.3vw, 2rem);
+      line-height: 1.25;
+      margin: 0 0 14px 0;
+      color: var(--color-heading, #1e1b18);
+    }
+
+    .slide-excerpt {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: var(--color-text, #4a453e);
+      margin: 0 0 18px 0;
+    }
+
+    .slide-highlights {
+      list-style: none;
+      padding: 14px 16px;
+      margin: 0;
+      background: rgba(177, 138, 74, 0.08);
+      border-left: 3px solid var(--color-gold, #b18a4a);
+      border-radius: 0 8px 8px 0;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--color-heading, #2b2620);
+    }
+
+    .slide-highlights li strong {
+      color: var(--color-gold-dark, #8c6930);
+    }
+
+    .slider-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 22px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: rgba(177, 138, 74, 0.07);
+      border: 1px solid rgba(177, 138, 74, 0.2);
+    }
+
+    .slider-pagination-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slider-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(177, 138, 74, 0.35);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.25s ease;
+    }
+
+    .slider-dot.active {
+      width: 28px;
+      background: var(--color-gold, #b18a4a);
+    }
+
+    .slider-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .slider-counter {
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-width: 64px;
+      text-align: center;
+      color: var(--color-heading, #1e1b18);
+    }
+
+    .slider-arrow-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--color-gold, #b18a4a);
+      background: transparent;
+      color: var(--color-heading, #1e1b18);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .slider-arrow-btn:hover:not(:disabled) {
+      background: var(--color-gold, #b18a4a);
+      color: #fff;
+    }
+
+    .slider-arrow-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 900px) {
+      .customs-slide {
+        grid-template-columns: 1fr;
+      }
+
+      .slide-visual {
+        height: 260px;
+      }
+
+      .slide-content {
+        padding: 26px 22px;
+      }
+    }
   </style>
 </head>
 
@@ -69,7 +315,6 @@
       </nav>
 
       <a href="../index.html" class="brand-logo">
-        <!-- ASSET_LOGO: Replace with official logo -->
         <img
           src="../assets/images/logo-elemen/REPLACE_LOGO.svg"
           alt="Museum Logo"
@@ -127,17 +372,15 @@
     <div class="container">
 
       <span class="eyebrow" data-i18n="collection_eyebrow">
-        Documentation Catalog
+        Betawi Cultural Dossier
       </span>
 
-      <!-- TEXT_COLLECTION_PAGE_TITLE: Replace collection page title -->
       <h1 data-i18n="collection_title">
-        Museum Collection &amp; Archives
+        Betawi Customs &amp; Living Traditions
       </h1>
 
-      <!-- TEXT_COLLECTION_PAGE_LEAD: Replace collection catalog description -->
       <p data-i18n="collection_lead">
-        A curated documentation collection of Betawi artifacts, traditional attire, performing arts, and culinary heritage compiled for educational purposes.
+        Explore curated editorial articles documenting ancestral Betawi ceremonies, rites of passage, traditional wedding attire, and sacred performing arts preserved at Setu Babakan.
       </p>
 
     </div>
@@ -146,64 +389,91 @@
   <section class="section">
     <div class="container">
 
-      <!-- Collection Category Filter -->
+      <!-- Partition Header -->
+      <div class="archive-partition-header">
+        <div>
+          <span class="archive-partition-meta" data-i18n="partition_label">
+            Thematic Archive Partition
+          </span>
+          <h2 style="margin: 6px 0 0 0; font-size: 1.35rem;" data-i18n="partition_heading">
+            Browse Articles by Cultural Tradition
+          </h2>
+        </div>
+        <span id="active-partition-status" style="font-size: 0.9rem; opacity: 0.8;"></span>
+      </div>
+
+      <!-- Connected Category Filter -->
       <div
         class="filter-bar"
         role="group"
-        aria-label="Filter Collection"
+        aria-label="Filter Betawi Customs"
         data-i18n-aria="filter_label"
       >
         <button
+          type="button"
           class="filter-btn active"
-          data-collection-filter="all"
+          data-custom-filter="all"
           data-i18n="filter_all"
         >
-          All Collections
+          All Traditions (6)
         </button>
 
         <button
+          type="button"
           class="filter-btn"
-          data-collection-filter="acara-adat"
-          data-i18n="filter_ceremony"
+          data-custom-filter="wedding"
+          data-i18n="filter_wedding"
         >
-          Traditional Customs
+          Wedding &amp; Marriage
         </button>
 
         <button
+          type="button"
           class="filter-btn"
-          data-collection-filter="pakaian-adat"
-          data-i18n="filter_clothing"
+          data-custom-filter="lifecycle"
+          data-i18n="filter_lifecycle"
         >
-          Traditional Attire
+          Life-Cycle Rites
         </button>
 
         <button
+          type="button"
           class="filter-btn"
-          data-collection-filter="tarian"
-          data-i18n="filter_dance"
+          data-custom-filter="attire"
+          data-i18n="filter_attire"
         >
-          Dance Arts
+          Ceremonial Attire
         </button>
 
         <button
+          type="button"
           class="filter-btn"
-          data-collection-filter="makanan"
-          data-i18n="filter_food"
+          data-custom-filter="performing"
+          data-i18n="filter_performing"
         >
-          Cuisine
-        </button>
-
-        <button
-          class="filter-btn"
-          data-collection-filter="museum"
-          data-i18n="filter_artifact"
-        >
-          Museum Artifacts
+          Ritual Arts
         </button>
       </div>
 
-      <!-- Editorial Collection Grid (Data loaded automatically from js/data.js) -->
-      <div id="full-collection-grid" class="editorial-collection-grid"></div>
+      <!-- Interactive Betawi Customs Article Slider -->
+      <div class="customs-slider-wrapper" aria-roledescription="carousel">
+        <div id="customs-slider-track" class="customs-slider-track"></div>
+      </div>
+
+      <!-- Slider Navigation & Partition Controls -->
+      <div class="slider-controls-bar">
+        <div id="slider-dots" class="slider-pagination-dots" role="tablist" aria-label="Article slides"></div>
+
+        <div class="slider-nav-group">
+          <button type="button" id="slider-prev" class="slider-arrow-btn" data-i18n="btn_prev">
+            ← Previous
+          </button>
+          <span id="slider-counter" class="slider-counter">1 / 6</span>
+          <button type="button" id="slider-next" class="slider-arrow-btn" data-i18n="btn_next">
+            Next →
+          </button>
+        </div>
+      </div>
 
     </div>
   </section>
@@ -228,16 +498,13 @@
     </div>
   </footer>
 
-  <script src="../js/data.js"></script>
   <script src="../js/navigation.js"></script>
-  <script src="../js/gallery.js"></script>
-  <script src="../js/interactions.js"></script>
   <script src="../js/main.js"></script>
 
   <script>
     /* =========================================
        LANGUAGE TRANSLATION
-       English / German
+       English / German (Preserved & Extended)
     ========================================= */
 
     const translations = {
@@ -253,17 +520,25 @@
 
         menu_open: "Open Menu",
 
-        collection_eyebrow: "Documentation Catalog",
-        collection_title: "Museum Collection & Archives",
-        collection_lead: "A curated documentation collection of Betawi artifacts, traditional attire, performing arts, and culinary heritage compiled for educational purposes.",
+        collection_eyebrow: "Betawi Cultural Dossier",
+        collection_title: "Betawi Customs & Living Traditions",
+        collection_lead: "Explore curated editorial articles documenting ancestral Betawi ceremonies, rites of passage, traditional wedding attire, and sacred performing arts preserved at Setu Babakan.",
 
-        filter_label: "Filter Collection",
-        filter_all: "All Collections",
-        filter_ceremony: "Traditional Customs",
-        filter_clothing: "Traditional Attire",
-        filter_dance: "Dance Arts",
-        filter_food: "Cuisine",
-        filter_artifact: "Museum Artifacts",
+        partition_label: "Thematic Archive Partition",
+        partition_heading: "Browse Articles by Cultural Tradition",
+
+        filter_label: "Filter Betawi Customs",
+        filter_all: "All Traditions (6)",
+        filter_wedding: "Wedding & Marriage",
+        filter_lifecycle: "Life-Cycle Rites",
+        filter_attire: "Ceremonial Attire",
+        filter_performing: "Ritual Arts",
+
+        btn_prev: "← Previous",
+        btn_next: "Next →",
+
+        status_showing: "Showing",
+        status_articles: "curated articles",
 
         footer_copyright: "© 2026 Setu Babakan Museum.",
         footer_gallery: "Open Photo Gallery →"
@@ -281,17 +556,25 @@
 
         menu_open: "Menü öffnen",
 
-        collection_eyebrow: "Dokumentationskatalog",
-        collection_title: "Museumssammlung & Archiv",
-        collection_lead: "Eine Sammlung von Dokumentationen über Artefakte, traditionelle Kleidung, darstellende Künste und das kulinarische Erbe der Betawi, die zu Bildungszwecken zusammengestellt wurde.",
+        collection_eyebrow: "Kulturelles Betawi-Dossier",
+        collection_title: "Betawi-Bräuche & Lebendige Traditionen",
+        collection_lead: "Entdecken Sie kuratierte Artikel über traditionelle Betawi-Zeremonien, Übergangsriten, festliche Hochzeitskleidung und darstellende Künste, die in Setu Babakan bewahrt werden.",
 
-        filter_label: "Sammlung filtern",
-        filter_all: "Alle Sammlungen",
-        filter_ceremony: "Traditionelle Bräuche",
-        filter_clothing: "Traditionelle Kleidung",
-        filter_dance: "Tanzkunst",
-        filter_food: "Kulinarik",
-        filter_artifact: "Museumsartefakte",
+        partition_label: "Thematische Archiv-Partition",
+        partition_heading: "Artikel nach kultureller Tradition durchsuchen",
+
+        filter_label: "Betawi-Bräuche filtern",
+        filter_all: "Alle Traditionen (6)",
+        filter_wedding: "Hochzeit & Ehe",
+        filter_lifecycle: "Lebenszyklus-Riten",
+        filter_attire: "Zeremonielle Kleidung",
+        filter_performing: "Rituelle Künste",
+
+        btn_prev: "← Zurück",
+        btn_next: "Weiter →",
+
+        status_showing: "Angezeigt:",
+        status_articles: "kuratierte Artikel",
 
         footer_copyright: "© 2026 Museum Setu Babakan.",
         footer_gallery: "Fotogalerie öffnen →"
@@ -299,12 +582,241 @@
     };
 
     /* =========================================
-       APPLY LANGUAGE
+       CURATED BETAWI CUSTOMS ARTICLES DATA
+    ========================================= */
+
+    const betawiArticles = [
+      {
+        id: "palang-pintu",
+        category: "wedding",
+        image: "../assets/images/acara-adat/palang.png",
+        fallbackImage: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=80",
+        en: {
+          badge: "Wedding & Marriage",
+          kicker: "Chapter I • Pre-Marriage Gatekeeper Ritual",
+          title: "Palang Pintu: Poetry, Martial Arts & Honor",
+          excerpt: "Palang Pintu is the iconic Betawi wedding threshold ceremony in which the groom's delegation must pass physical and verbal tests set by the bride's family. Combining witty rhymed pantun exchanges, Beksi silat duels, and Quranic recitation (Sike), it symbolizes the groom's readiness to protect and guide his household.",
+          highlights: [
+            "Core Elements: Balas Pantun (rhymed wit), Silat Beksi demonstration, and Sike recitation.",
+            "Cultural Meaning: Proves spiritual literacy, physical responsibility, and mutual respect between two families."
+          ]
+        },
+        de: {
+          badge: "Hochzeit & Ehe",
+          kicker: "Kapitel I • Voreheliches Torwächter-Ritual",
+          title: "Palang Pintu: Poesie, Kampfkunst & Ehre",
+          excerpt: "Palang Pintu ist die ikonische Betawi-Hochzeitszeremonie an der Türschwelle, bei der die Delegation des Bräutigams sprachliche und kämpferische Prüfungen der Brautfamilie bestehen muss. Durch schlagfertige Pantun-Verse, Beksi-Silat-Duelle und Koranrezitation (Sike) beweist der Bräutigam seine Reife als Familienoberhaupt.",
+          highlights: [
+            "Kernelemente: Balas Pantun (gereimte Wortgefechte), Silat-Beksi-Vorführung und Sike-Rezitation.",
+            "Kulturelle Bedeutung: Belegt spirituelle Bildung, Schutzfähigkeit und gegenseitigen Respekt beider Familien."
+          ]
+        }
+      },
+      {
+        id: "sunatan-betawi",
+        category: "lifecycle",
+        image: "../assets/images/acara-adat/sun.png",
+        fallbackImage: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1000&q=80",
+        en: {
+          badge: "Life-Cycle Rites",
+          kicker: "Chapter III • Coming-of-Age Procession",
+          title: "Sunatan Pengantin Sunat: A Boy's Passage to Maturity",
+          excerpt: "In Betawi tradition, a boy's circumcision is celebrated with royal-like dignity. Dressed as a 'Pengantin Sunat' in ornate robes and a turban, the boy is paraded around the village accompanied by Tanjidor brass music, Rebana Ketimpring, and Ondel-Ondel figures to uplift his courage.",
+          highlights: [
+            "Procession Music: Tanjidor ensemble and Marawis percussion leading the neighborhood parade.",
+            "Moral Milestone: Marks religious accountability, cleanliness, and entry into young adulthood."
+          ]
+        },
+        de: {
+          badge: "Lebenszyklus-Riten",
+          kicker: "Kapitel III • Zeremonieller Übergang ins Jugendalter",
+          title: "Sunatan Pengantin Sunat: Der Weg zum Erwachsenwerden",
+          excerpt: "In der Betawi-Tradition wird die Beschneidung eines Jungen wie ein königliches Fest begangen. Gekleidet als ‚Pengantin Sunat‘ in prachtvollen Gewändern wird er begleitet von Tanjidor-Blasmusik und Ondel-Ondel-Figuren durch das Viertel geführt, um ihm Mut zu schenken.",
+          highlights: [
+            "Festmusik: Tanjidor-Orchester und Marawis-Trommeln begleiten den feierlichen Umzug.",
+            "Bedeutung: Markiert religiöse Verantwortung, Reinheit und den Eintritt in die Jugend."
+          ]
+        }
+      },
+      {
+        id: "tari-topeng-betawi",
+        category: "performing",
+        image: "../assets/images/acara-adat/tartop.png",
+        fallbackImage: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=80",
+        en: {
+          badge: "Ritual Arts",
+          kicker: "Chapter VI • Theatrical Mask & Folk Wisdom",
+          title: "Tari Topeng Betawi: Three Masks of Human Character",
+          excerpt: "Originally performed to ward off misfortune (ngarot or kaulan) during harvest and family vows, Tari Topeng Betawi tells stories through three distinct wooden masks: Panji (refined gentleness), Samba (lively youth), and Jingga (bold, fiery temperament), accompanied by rebab fiddle and kendang drums.",
+          highlights: [
+            "Mask Triad: White Panji, pink Samba, and red Jingga representing stages of human temperament.",
+            "Ritual Function: Bridges spiritual thanksgiving with social satire and community storytelling."
+          ]
+        },
+        de: {
+          badge: "Rituelle Künste",
+          kicker: "Kapitel VI • Maskentheater & Volksweisheit",
+          title: "Tari Topeng Betawi: Drei Masken des menschlichen Charakters",
+          excerpt: "Ursprünglich zur Abwehr von Unheil bei Erntedank- und Gelübdefesten aufgeführt, erzählt Tari Topeng Betawi Geschichten durch drei Holzmasken: Panji (Sanftmut), Samba (Jugendlichkeit) und Jingga (feuriges Temperament), begleitet von Rebab-Geige und Kendang-Trommeln.",
+          highlights: [
+            "Masken-Triade: Weißer Panji, rosafarbener Samba und roter Jingga symbolisieren menschliche Wesenszüge.",
+            "Rituelle Funktion: Verbindet spirituelle Dankbarkeit mit gesellschaftlicher Erzählkunst."
+          ]
+        }
+      }
+    ];
+
+    /* =========================================
+       SLIDER & FILTER STATE MANAGEMENT
+    ========================================= */
+
+    let currentLang = localStorage.getItem("setuBabakanLanguage") || "en";
+    let currentFilter = "all";
+    let currentSlideIndex = 0;
+
+    const sliderTrack = document.getElementById("customs-slider-track");
+    const sliderDots = document.getElementById("slider-dots");
+    const sliderCounter = document.getElementById("slider-counter");
+    const prevBtn = document.getElementById("slider-prev");
+    const nextBtn = document.getElementById("slider-next");
+    const partitionStatus = document.getElementById("active-partition-status");
+
+    function getFilteredArticles() {
+      if (currentFilter === "all") return betawiArticles;
+      return betawiArticles.filter(article => article.category === currentFilter);
+    }
+
+    function renderSlider() {
+      const items = getFilteredArticles();
+      const dict = translations[currentLang] || translations.en;
+
+      if (currentSlideIndex >= items.length) {
+        currentSlideIndex = 0;
+      }
+
+      // Update partition status text
+      partitionStatus.textContent = `${dict.status_showing} ${items.length} ${dict.status_articles}`;
+
+      // Render slides
+      sliderTrack.innerHTML = items.map(item => {
+        const content = item[currentLang] || item.en;
+        const highlightsHtml = content.highlights
+          .map(point => {
+            const parts = point.split(":");
+            if (parts.length > 1) {
+              return `<li><strong>${parts[0]}:</strong>${parts.slice(1).join(":")}</li>`;
+            }
+            return `<li>${point}</li>`;
+          })
+          .join("");
+
+        return `
+          <article class="customs-slide">
+            <div class="slide-visual">
+              <span class="slide-badge">${content.badge}</span>
+              <img
+                src="${item.image}"
+                alt="${content.title}"
+                onerror="this.onerror=null; this.src='${item.fallbackImage}';"
+              >
+            </div>
+            <div class="slide-content">
+              <div>
+                <span class="slide-kicker">${content.kicker}</span>
+                <h3 class="slide-title">${content.title}</h3>
+                <p class="slide-excerpt">${content.excerpt}</p>
+              </div>
+              <ul class="slide-highlights">
+                ${highlightsHtml}
+              </ul>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Render pagination dots
+      sliderDots.innerHTML = items.map((item, idx) => {
+        const content = item[currentLang] || item.en;
+        return `
+          <button
+            type="button"
+            class="slider-dot ${idx === currentSlideIndex ? "active" : ""}"
+            aria-label="${content.title}"
+            aria-selected="${idx === currentSlideIndex}"
+            data-slide-to="${idx}"
+          ></button>
+        `;
+      }).join("");
+
+      // Bind dot click events
+      sliderDots.querySelectorAll(".slider-dot").forEach(dot => {
+        dot.addEventListener("click", () => {
+          currentSlideIndex = Number(dot.dataset.slideTo);
+          updateSlidePosition();
+        });
+      });
+
+      updateSlidePosition();
+    }
+
+    function updateSlidePosition() {
+      const items = getFilteredArticles();
+      const total = items.length;
+
+      sliderTrack.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+      sliderCounter.textContent = `${currentSlideIndex + 1} / ${total}`;
+
+      prevBtn.disabled = currentSlideIndex === 0;
+      nextBtn.disabled = currentSlideIndex >= total - 1;
+
+      sliderDots.querySelectorAll(".slider-dot").forEach((dot, idx) => {
+        const active = idx === currentSlideIndex;
+        dot.classList.toggle("active", active);
+        dot.setAttribute("aria-selected", String(active));
+      });
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        updateSlidePosition();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const total = getFilteredArticles().length;
+      if (currentSlideIndex < total - 1) {
+        currentSlideIndex++;
+        updateSlidePosition();
+      }
+    });
+
+    // Keyboard navigation support
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") prevBtn.click();
+      if (e.key === "ArrowRight") nextBtn.click();
+    });
+
+    // Filter button events
+    document.querySelectorAll("[data-custom-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-custom-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        currentFilter = btn.dataset.customFilter;
+        currentSlideIndex = 0;
+        renderSlider();
+      });
+    });
+
+    /* =========================================
+       APPLY LANGUAGE (PRESERVED CORE LOGIC)
     ========================================= */
 
     function setLanguage(lang) {
       if (!translations[lang]) return;
 
+      currentLang = lang;
       const dictionary = translations[lang];
 
       document.documentElement.lang = lang;
@@ -338,6 +850,9 @@
       // Save selected language
       localStorage.setItem("setuBabakanLanguage", lang);
 
+      // Re-render slider in selected language
+      renderSlider();
+
       // Notify other scripts about language changes.
       document.dispatchEvent(
         new CustomEvent("setuBabakanLanguageChanged", {
@@ -357,13 +872,10 @@
     });
 
     /* =========================================
-       INITIAL LANGUAGE
+       INITIAL LANGUAGE & SLIDER RENDER
     ========================================= */
 
-    const savedLanguage =
-      localStorage.getItem("setuBabakanLanguage") || "en";
-
-    setLanguage(savedLanguage);
+    setLanguage(currentLang);
   </script>
 
 </body>
