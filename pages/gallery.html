@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gallery — Setu Babakan Museum</title>
+  <title data-i18n="page_title">Gallery — Setu Babakan Museum</title>
 
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/components.css">
@@ -11,7 +11,6 @@
 
   <style>
     /* Language Switcher - Consistent with About, Culture, Collection */
-
     .lang-switch {
       display: flex;
       align-items: center;
@@ -55,6 +54,336 @@
         display: none;
       }
     }
+
+    /* =========================================
+       FULL GALLERY SLIDER & THUMBNAIL STRIP
+    ========================================= */
+    .gallery-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0;
+    }
+
+    .filter-btn {
+      cursor: pointer;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(177, 138, 74, 0.45);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 0.85rem;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--color-gold, #b18a4a);
+    }
+
+    .filter-btn.active {
+      background: var(--color-gold, #b18a4a);
+      border-color: var(--color-gold, #b18a4a);
+      color: #fff;
+    }
+
+    .gallery-count-badge {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--color-gold, #b18a4a);
+    }
+
+    /* Main Showcase Stage */
+    .gallery-stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #141210;
+      border: 1px solid rgba(177, 138, 74, 0.3);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.14);
+    }
+
+    .gallery-track {
+      display: flex;
+      transition: transform 0.48s cubic-bezier(0.25, 0.8, 0.25, 1);
+      width: 100%;
+    }
+
+    .gallery-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      position: relative;
+      height: clamp(380px, 64vh, 660px);
+      display: flex;
+      align-items: flex-end;
+      background: #141210;
+    }
+
+    .gallery-slide img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-slide:hover img {
+      transform: scale(1.015);
+    }
+
+    /* Bottom Gradient Overlay for Caption */
+    .gallery-slide-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 64px 36px 28px 36px;
+      background: linear-gradient(
+        to top,
+        rgba(14, 12, 10, 0.92) 0%,
+        rgba(14, 12, 10, 0.58) 55%,
+        rgba(14, 12, 10, 0) 100%
+      );
+      color: #f7f3eb;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      pointer-events: none;
+    }
+
+    .gallery-slide-meta {
+      max-width: 740px;
+    }
+
+    .gallery-slide-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(177, 138, 74, 0.25);
+      border: 1px solid rgba(177, 138, 74, 0.65);
+      color: #f3dfb9;
+      margin-bottom: 10px;
+    }
+
+    .gallery-slide-title {
+      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+      margin: 0 0 6px 0;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .gallery-slide-caption {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: rgba(247, 243, 235, 0.82);
+    }
+
+    .gallery-zoom-hint {
+      pointer-events: auto;
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(20, 18, 16, 0.65);
+      color: #fff;
+      font: inherit;
+      font-size: 0.8rem;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gallery-zoom-hint:hover {
+      background: var(--color-gold, #b18a4a);
+      border-color: var(--color-gold, #b18a4a);
+    }
+
+    /* Floating Prev / Next Controls on Stage */
+    .stage-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(20, 18, 16, 0.68);
+      color: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(4px);
+      transition: all 0.2s ease;
+    }
+
+    .stage-arrow:hover:not(:disabled) {
+      background: var(--color-gold, #b18a4a);
+      border-color: var(--color-gold, #b18a4a);
+    }
+
+    .stage-arrow:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .stage-arrow.prev {
+      left: 18px;
+    }
+
+    .stage-arrow.next {
+      right: 18px;
+    }
+
+    /* Thumbnail Strip */
+    .gallery-thumbs-bar {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 16px 2px 6px 2px;
+      margin-top: 12px;
+      scrollbar-width: thin;
+    }
+
+    .gallery-thumb {
+      flex: 0 0 116px;
+      height: 76px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      padding: 0;
+      background: #1c1916;
+      cursor: pointer;
+      opacity: 0.55;
+      transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-thumb:hover {
+      opacity: 0.88;
+    }
+
+    .gallery-thumb.active {
+      opacity: 1;
+      border-color: var(--color-gold, #b18a4a);
+      transform: translateY(-2px);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(10, 9, 8, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 1120px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lightbox-img-wrap {
+      width: 100%;
+      max-height: 76vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-details {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: #f6f2ea;
+    }
+
+    .lightbox-details h4 {
+      margin: 0 0 4px 0;
+      font-size: 1.15rem;
+    }
+
+    .lightbox-prev,
+    .lightbox-next,
+    .lightbox-close {
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: transparent;
+      color: #fff;
+      font-size: 1rem;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lightbox-prev:hover,
+    .lightbox-next:hover,
+    .lightbox-close:hover {
+      background: var(--color-gold, #b18a4a);
+      border-color: var(--color-gold, #b18a4a);
+    }
+
+    @media (max-width: 768px) {
+      .gallery-slide-overlay {
+        padding: 48px 20px 20px 20px;
+      }
+
+      .stage-arrow {
+        width: 38px;
+        height: 38px;
+      }
+
+      .gallery-thumb {
+        flex: 0 0 92px;
+        height: 62px;
+      }
+    }
   </style>
 </head>
 
@@ -72,7 +401,7 @@
 
       <a href="../index.html" class="brand-logo">
         <img
-          src="../assets/images/logo-elemen/exit"
+          src="../assets/images/logo-elemen/REPLACE_LOGO.svg"
           alt="Museum Logo"
           onerror="this.style.display='none'"
         >
@@ -128,56 +457,73 @@
     </div>
   </section>
 
-  <!-- GALLERY SECTION -->
+  <!-- FULL GALLERY SLIDER SECTION -->
   <section class="section">
     <div class="container">
 
-      <!-- Gallery Filter -->
-      <div
-        class="filter-bar"
-        role="group"
-        aria-label="Filter Gallery"
-        data-i18n-aria="gallery_filter_label"
-      >
-        <button
-          class="filter-btn active"
-          data-gallery-filter="all"
-          data-i18n="gallery_filter_all"
-        >All Photos</button>
+      <!-- Filter Bar & Counter -->
+      <div class="gallery-toolbar">
+        <div
+          class="filter-bar"
+          role="group"
+          aria-label="Filter Gallery"
+          data-i18n-aria="gallery_filter_label"
+        >
+          <button
+            type="button"
+            class="filter-btn active"
+            data-gallery-filter="all"
+            data-i18n="gallery_filter_all"
+          >All Photos</button>
 
-        <button
-          class="filter-btn"
-          data-gallery-filter="museum"
-          data-i18n="gallery_filter_museum"
-        >Museum</button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-gallery-filter="wedding"
+            data-i18n="gallery_filter_wedding"
+          >Wedding &amp; Marriage</button>
 
-        <button
-          class="filter-btn"
-          data-gallery-filter="acara-adat"
-          data-i18n="gallery_filter_events"
-        >Traditional Customs</button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-gallery-filter="lifecycle"
+            data-i18n="gallery_filter_lifecycle"
+          >Life-Cycle Rites</button>
 
-        <button
-          class="filter-btn"
-          data-gallery-filter="tarian"
-          data-i18n="gallery_filter_dance"
-        >Dance</button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-gallery-filter="performing"
+            data-i18n="gallery_filter_performing"
+          >Ritual Arts</button>
+        </div>
 
-        <button
-          class="filter-btn"
-          data-gallery-filter="pakaian-adat"
-          data-i18n="gallery_filter_clothing"
-        >Traditional Attire</button>
-
-        <button
-          class="filter-btn"
-          data-gallery-filter="makanan"
-          data-i18n="gallery_filter_food"
-        >Cuisine</button>
+        <span id="gallery-slide-counter" class="gallery-count-badge">1 / 3</span>
       </div>
 
-      <!-- Gallery Grid: Data loaded automatically from js/data.js -->
-      <div id="full-gallery-grid" class="gallery-grid"></div>
+      <!-- Main Full-Width Photo Slider -->
+      <div class="gallery-stage" aria-roledescription="carousel">
+        <button
+          type="button"
+          id="stage-prev"
+          class="stage-arrow prev"
+          aria-label="Previous"
+          data-i18n-aria="lightbox_previous"
+        >←</button>
+
+        <div id="gallery-track" class="gallery-track"></div>
+
+        <button
+          type="button"
+          id="stage-next"
+          class="stage-arrow next"
+          aria-label="Next"
+          data-i18n-aria="lightbox_next"
+        >→</button>
+      </div>
+
+      <!-- Thumbnail Navigation Strip -->
+      <div id="gallery-thumbs" class="gallery-thumbs-bar" role="tablist"></div>
 
     </div>
   </section>
@@ -203,12 +549,13 @@
 
           <p
             id="lightbox-caption"
-            style="color: rgba(246,242,234,0.75); font-size: 0.9rem;"
+            style="color: rgba(246,242,234,0.75); font-size: 0.9rem; margin: 0;"
           ></p>
         </div>
 
         <div style="display: flex; gap: 0.5rem;">
           <button
+            type="button"
             id="lightbox-prev"
             class="lightbox-prev"
             aria-label="Previous"
@@ -216,6 +563,7 @@
           >←</button>
 
           <button
+            type="button"
             id="lightbox-next"
             class="lightbox-next"
             aria-label="Next"
@@ -223,6 +571,7 @@
           >→</button>
 
           <button
+            type="button"
             id="lightbox-close"
             class="lightbox-close"
             aria-label="Close"
@@ -254,13 +603,10 @@
   </footer>
 
   <!-- SCRIPTS -->
-  <script src="../js/data.js"></script>
   <script src="../js/navigation.js"></script>
-  <script src="../js/gallery.js"></script>
-  <script src="../js/interactions.js"></script>
   <script src="../js/main.js"></script>
 
-  <!-- LANGUAGE SYSTEM -->
+  <!-- GALLERY SLIDER & LANGUAGE SYSTEM -->
   <script>
     const galleryTranslations = {
       en: {
@@ -282,11 +628,11 @@
 
         gallery_filter_label: "Filter Gallery",
         gallery_filter_all: "All Photos",
-        gallery_filter_museum: "Museum",
-        gallery_filter_events: "Traditional Customs",
-        gallery_filter_dance: "Dance",
-        gallery_filter_clothing: "Traditional Attire",
-        gallery_filter_food: "Cuisine",
+        gallery_filter_wedding: "Wedding & Marriage",
+        gallery_filter_lifecycle: "Life-Cycle Rites",
+        gallery_filter_performing: "Ritual Arts",
+
+        zoom_hint: "Enlarge ⤢",
 
         lightbox_label: "Photo preview",
         lightbox_previous: "Previous",
@@ -316,11 +662,11 @@
 
         gallery_filter_label: "Galeriefilter",
         gallery_filter_all: "Alle Fotos",
-        gallery_filter_museum: "Museum",
-        gallery_filter_events: "Traditionelle Veranstaltungen",
-        gallery_filter_dance: "Tänze",
-        gallery_filter_clothing: "Traditionelle Kleidung",
-        gallery_filter_food: "Kulinarik",
+        gallery_filter_wedding: "Hochzeit & Ehe",
+        gallery_filter_lifecycle: "Lebenszyklus-Riten",
+        gallery_filter_performing: "Rituelle Künste",
+
+        zoom_hint: "Vergrößern ⤢",
 
         lightbox_label: "Fotovorschau",
         lightbox_previous: "Zurück",
@@ -332,9 +678,299 @@
       }
     };
 
+    /* =========================================
+       GALLERY ITEMS DATA (betawiArticles)
+    ========================================= */
+    const betawiArticles = [
+      {
+        id: "palang-pintu",
+        category: "wedding",
+        image: "../assets/images/acara-adat/palang.png",
+        fallbackImage: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=80",
+        en: {
+          badge: "Wedding & Marriage",
+          kicker: "Chapter I • Pre-Marriage Gatekeeper Ritual",
+          title: "Palang Pintu: Poetry, Martial Arts & Honor",
+          excerpt: "Palang Pintu is the iconic Betawi wedding threshold ceremony in which the groom's delegation must pass physical and verbal tests set by the bride's family. Combining witty rhymed pantun exchanges, Beksi silat duels, and Quranic recitation (Sike), it symbolizes the groom's readiness to protect and guide his household.",
+          highlights: [
+            "Core Elements: Balas Pantun (rhymed wit), Silat Beksi demonstration, and Sike recitation.",
+            "Cultural Meaning: Proves spiritual literacy, physical responsibility, and mutual respect between two families."
+          ]
+        },
+        de: {
+          badge: "Hochzeit & Ehe",
+          kicker: "Kapitel I • Voreheliches Torwächter-Ritual",
+          title: "Palang Pintu: Poesie, Kampfkunst & Ehre",
+          excerpt: "Palang Pintu ist die ikonische Betawi-Hochzeitszeremonie an der Türschwelle, bei der die Delegation des Bräutigams sprachliche und kämpferische Prüfungen der Brautfamilie bestehen muss. Durch schlagfertige Pantun-Verse, Beksi-Silat-Duelle und Koranrezitation (Sike) beweist der Bräutigam seine Reife als Familienoberhaupt.",
+          highlights: [
+            "Kernelemente: Balas Pantun (gereimte Wortgefechte), Silat-Beksi-Vorführung und Sike-Rezitation.",
+            "Kulturelle Bedeutung: Belegt spirituelle Bildung, Schutzfähigkeit und gegenseitigen Respekt beider Familien."
+          ]
+        }
+      },
+      {
+        id: "sunatan-betawi",
+        category: "lifecycle",
+        image: "../assets/images/acara-adat/sun.png",
+        fallbackImage: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1000&q=80",
+        en: {
+          badge: "Life-Cycle Rites",
+          kicker: "Chapter III • Coming-of-Age Procession",
+          title: "Sunatan Pengantin Sunat: A Boy's Passage to Maturity",
+          excerpt: "In Betawi tradition, a boy's circumcision is celebrated with royal-like dignity. Dressed as a 'Pengantin Sunat' in ornate robes and a turban, the boy is paraded around the village accompanied by Tanjidor brass music, Rebana Ketimpring, and Ondel-Ondel figures to uplift his courage.",
+          highlights: [
+            "Procession Music: Tanjidor ensemble and Marawis percussion leading the neighborhood parade.",
+            "Moral Milestone: Marks religious accountability, cleanliness, and entry into young adulthood."
+          ]
+        },
+        de: {
+          badge: "Lebenszyklus-Riten",
+          kicker: "Kapitel III • Zeremonieller Übergang ins Jugendalter",
+          title: "Sunatan Pengantin Sunat: Der Weg zum Erwachsenwerden",
+          excerpt: "In der Betawi-Tradition wird die Beschneidung eines Jungen wie ein königliches Fest begangen. Gekleidet als ‚Pengantin Sunat‘ in prachtvollen Gewändern wird er begleitet von Tanjidor-Blasmusik und Ondel-Ondel-Figuren durch das Viertel geführt, um ihm Mut zu schenken.",
+          highlights: [
+            "Festmusik: Tanjidor-Orchester und Marawis-Trommeln begleiten den feierlichen Umzug.",
+            "Bedeutung: Markiert religiöse Verantwortung, Reinheit und den Eintritt in die Jugend."
+          ]
+        }
+      },
+      {
+        id: "tari-topeng-betawi",
+        category: "performing",
+        image: "../assets/images/acara-adat/tartop.png",
+        fallbackImage: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=80",
+        en: {
+          badge: "Ritual Arts",
+          kicker: "Chapter VI • Theatrical Mask & Folk Wisdom",
+          title: "Tari Topeng Betawi: Three Masks of Human Character",
+          excerpt: "Originally performed to ward off misfortune (ngarot or kaulan) during harvest and family vows, Tari Topeng Betawi tells stories through three distinct wooden masks: Panji (refined gentleness), Samba (lively youth), and Jingga (bold, fiery temperament), accompanied by rebab fiddle and kendang drums.",
+          highlights: [
+            "Mask Triad: White Panji, pink Samba, and red Jingga representing stages of human temperament.",
+            "Ritual Function: Bridges spiritual thanksgiving with social satire and community storytelling."
+          ]
+        },
+        de: {
+          badge: "Rituelle Künste",
+          kicker: "Kapitel VI • Maskentheater & Volksweisheit",
+          title: "Tari Topeng Betawi: Drei Masken des menschlichen Charakters",
+          excerpt: "Ursprünglich zur Abwehr von Unheil bei Erntedank- und Gelübdefesten aufgeführt, erzählt Tari Topeng Betawi Geschichten durch drei Holzmasken: Panji (Sanftmut), Samba (Jugendlichkeit) und Jingga (feuriges Temperament), begleitet von Rebab-Geige und Kendang-Trommeln.",
+          highlights: [
+            "Masken-Triade: Weißer Panji, rosafarbener Samba und roter Jingga symbolisieren menschliche Wesenszüge.",
+            "Rituelle Funktion: Verbindet spirituelle Dankbarkeit mit gesellschaftlicher Erzählkunst."
+          ]
+        }
+      }
+    ];
+
+    /* =========================================
+       SLIDER & LIGHTBOX ENGINE
+    ========================================= */
+    let currentGalleryLang = localStorage.getItem("setuBabakanLanguage") || "en";
+    let activeFilter = "all";
+    let currentIndex = 0;
+
+    const trackEl = document.getElementById("gallery-track");
+    const thumbsEl = document.getElementById("gallery-thumbs");
+    const counterEl = document.getElementById("gallery-slide-counter");
+    const stagePrevBtn = document.getElementById("stage-prev");
+    const stageNextBtn = document.getElementById("stage-next");
+
+    const lightboxEl = document.getElementById("gallery-lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxTitle = document.getElementById("lightbox-title");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+
+    function getFilteredItems() {
+      if (activeFilter === "all") return betawiArticles;
+      return betawiArticles.filter(item => item.category === activeFilter);
+    }
+
+    function renderGallerySlider() {
+      const items = getFilteredItems();
+      const dict = galleryTranslations[currentGalleryLang] || galleryTranslations.en;
+
+      if (currentIndex >= items.length) {
+        currentIndex = 0;
+      }
+
+      // Render main gallery slides
+      trackEl.innerHTML = items.map((item, idx) => {
+        const text = item[currentGalleryLang] || item.en;
+        return `
+          <div class="gallery-slide">
+            <img
+              src="${item.image}"
+              alt="${text.title}"
+              data-open-lightbox="${idx}"
+              onerror="this.onerror=null; this.src='${item.fallbackImage}';"
+            >
+            <div class="gallery-slide-overlay">
+              <div class="gallery-slide-meta">
+                <span class="gallery-slide-tag">${text.badge} • ${text.kicker}</span>
+                <h2 class="gallery-slide-title">${text.title}</h2>
+                <p class="gallery-slide-caption">${text.excerpt}</p>
+              </div>
+              <button
+                type="button"
+                class="gallery-zoom-hint"
+                data-open-lightbox="${idx}"
+              >${dict.zoom_hint}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Render thumbnail strip
+      thumbsEl.innerHTML = items.map((item, idx) => {
+        const text = item[currentGalleryLang] || item.en;
+        return `
+          <button
+            type="button"
+            class="gallery-thumb ${idx === currentIndex ? "active" : ""}"
+            aria-label="${text.title}"
+            aria-selected="${idx === currentIndex}"
+            data-thumb-index="${idx}"
+          >
+            <img
+              src="${item.image}"
+              alt="${text.title}"
+              onerror="this.onerror=null; this.src='${item.fallbackImage}';"
+            >
+          </button>
+        `;
+      }).join("");
+
+      // Bind thumbnail clicks
+      thumbsEl.querySelectorAll(".gallery-thumb").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentIndex = Number(btn.dataset.thumbIndex);
+          updateGalleryPosition();
+        });
+      });
+
+      // Bind lightbox triggers
+      trackEl.querySelectorAll("[data-open-lightbox]").forEach(el => {
+        el.addEventListener("click", () => {
+          openLightbox(Number(el.dataset.openLightbox));
+        });
+      });
+
+      updateGalleryPosition();
+    }
+
+    function updateGalleryPosition() {
+      const items = getFilteredItems();
+      const total = items.length;
+
+      trackEl.style.transform = `translateX(-${currentIndex * 100}%)`;
+      counterEl.textContent = `${currentIndex + 1} / ${total}`;
+
+      stagePrevBtn.disabled = currentIndex === 0;
+      stageNextBtn.disabled = currentIndex >= total - 1;
+
+      const thumbButtons = thumbsEl.querySelectorAll(".gallery-thumb");
+      thumbButtons.forEach((btn, idx) => {
+        const isActive = idx === currentIndex;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+        if (isActive) {
+          btn.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+        }
+      });
+
+      if (lightboxEl.classList.contains("open")) {
+        syncLightboxContent();
+      }
+    }
+
+    function openLightbox(index) {
+      currentIndex = index;
+      updateGalleryPosition();
+      syncLightboxContent();
+      lightboxEl.classList.add("open");
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.remove("open");
+    }
+
+    function syncLightboxContent() {
+      const items = getFilteredItems();
+      const item = items[currentIndex];
+      if (!item) return;
+      const text = item[currentGalleryLang] || item.en;
+
+      lightboxImg.src = item.image;
+      lightboxImg.onerror = function () {
+        this.onerror = null;
+        this.src = item.fallbackImage;
+      };
+      lightboxImg.alt = text.title;
+      lightboxTitle.textContent = text.title;
+      lightboxCaption.textContent = `${text.kicker} — ${text.highlights.join(" | ")}`;
+    }
+
+    stagePrevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateGalleryPosition();
+      }
+    });
+
+    stageNextBtn.addEventListener("click", () => {
+      const total = getFilteredItems().length;
+      if (currentIndex < total - 1) {
+        currentIndex++;
+        updateGalleryPosition();
+      }
+    });
+
+    document.getElementById("lightbox-prev").addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateGalleryPosition();
+      }
+    });
+
+    document.getElementById("lightbox-next").addEventListener("click", () => {
+      const total = getFilteredItems().length;
+      if (currentIndex < total - 1) {
+        currentIndex++;
+        updateGalleryPosition();
+      }
+    });
+
+    document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+
+    lightboxEl.addEventListener("click", (e) => {
+      if (e.target === lightboxEl) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") stagePrevBtn.click();
+      if (e.key === "ArrowRight") stageNextBtn.click();
+      if (e.key === "Escape" && lightboxEl.classList.contains("open")) closeLightbox();
+    });
+
+    // Filter buttons
+    document.querySelectorAll("[data-gallery-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-gallery-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        activeFilter = btn.dataset.galleryFilter;
+        currentIndex = 0;
+        renderGallerySlider();
+      });
+    });
+
+    /* =========================================
+       LANGUAGE SYSTEM (PRESERVED + SYNCED)
+    ========================================= */
     function setGalleryLanguage(lang) {
       if (!galleryTranslations[lang]) return;
 
+      currentGalleryLang = lang;
       const translations = galleryTranslations[lang];
 
       document.documentElement.lang = lang;
@@ -342,7 +978,6 @@
 
       document.querySelectorAll("[data-i18n]").forEach(element => {
         const key = element.dataset.i18n;
-
         if (translations[key] !== undefined) {
           element.textContent = translations[key];
         }
@@ -350,7 +985,6 @@
 
       document.querySelectorAll("[data-i18n-aria]").forEach(element => {
         const key = element.dataset.i18nAria;
-
         if (translations[key] !== undefined) {
           element.setAttribute("aria-label", translations[key]);
         }
@@ -358,14 +992,14 @@
 
       document.querySelectorAll(".lang-btn").forEach(button => {
         const isActive = button.dataset.lang === lang;
-
         button.classList.toggle("active", isActive);
         button.setAttribute("aria-pressed", String(isActive));
       });
 
       localStorage.setItem("setuBabakanLanguage", lang);
 
-      // Notify gallery.js that the language has changed.
+      renderGallerySlider();
+
       window.dispatchEvent(
         new CustomEvent("setuBabakanLanguageChanged", {
           detail: { language: lang }
@@ -379,11 +1013,7 @@
       });
     });
 
-    // Use the previously selected language, defaulting to English ('en').
-    const savedGalleryLanguage =
-      localStorage.getItem("setuBabakanLanguage") || "en";
-
-    setGalleryLanguage(savedGalleryLanguage);
+    setGalleryLanguage(currentGalleryLang);
   </script>
 
 </body>
